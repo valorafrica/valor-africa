@@ -341,7 +341,7 @@ function MediaBuyer() {
             <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#6366F1", marginTop: 5, flexShrink: 0 }} />
             <div style={{ flex: 1 }}>
               <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: "#0A2463" }}>{h.action}</span>
+                <span style={{ fontSize: 12, fontWeight: 600, color: "#1E3A5F" }}>{h.action}</span>
                 {h.ancien_statut && h.nouveau_statut && h.ancien_statut !== h.nouveau_statut && (
                   <span style={{ fontSize: 11, color: "#6B7280", display: "flex", alignItems: "center", gap: 4 }}>
                     <span style={{ background: `${getStatutColor(h.ancien_statut)}20`, color: getStatutColor(h.ancien_statut), padding: "1px 6px", borderRadius: 4, fontWeight: 600 }}>{h.ancien_statut}</span>
@@ -400,7 +400,7 @@ function MediaBuyer() {
               </button>
               {showProfil && (
                 <div style={{ position: "absolute", right: 0, top: 42, background: "white", borderRadius: 12, padding: 16, width: 220, boxShadow: "0 8px 32px rgba(0,0,0,0.15)", border: "1px solid #E5E7EB", zIndex: 100 }}>
-                  <div style={{ fontWeight: 700, fontSize: 14, color: "#0A2463", marginBottom: 4 }}>{currentProfile?.nom || "Media Buyer"}</div>
+                  <div style={{ fontWeight: 700, fontSize: 14, color: "#1E3A5F", marginBottom: 4 }}>{currentProfile?.nom || "Media Buyer"}</div>
                   <div style={{ fontSize: 12, color: "#9CA3AF", marginBottom: 12 }}>{currentUser?.email}</div>
                   <div style={{ fontSize: 11, marginBottom: 16 }}><span style={{ background: "#EEF2FF", color: "#6366F1", padding: "2px 8px", borderRadius: 6, fontWeight: 700 }}>📊 Media Buyer</span></div>
                   <button onClick={async () => { await supabase.auth.signOut(); window.location.href = "/"; }} style={{ width: "100%", padding: "8px", background: "#FEF2F2", color: "#EF4444", border: "1px solid #FEE2E2", borderRadius: 8, cursor: "pointer", fontWeight: 600, fontSize: 12 }}>
@@ -430,10 +430,10 @@ function MediaBuyer() {
           )}
 
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 32 }}>
-            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#0A2463" }}>Mes Leads</h1>
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#1E3A5F" }}>Mes Leads</h1>
             <div style={{ display: "flex", gap: 8 }}>
               {[
-                { id: "leads", label: `📋 Mes Leads (${leads.length})`, color: "#0A2463" },
+                { id: "leads", label: `📋 Mes Leads (${leads.length})`, color: "#1E3A5F" },
                 { id: "csv",   label: "📂 Importer fichier",             color: "#F59E0B" },
                 { id: "stock", label: "📦 Stock",                        color: "#8B5CF6" },
                 { id: "sku",   label: "🏷️ SKU",                          color: "#0EA5E9" },
@@ -531,7 +531,7 @@ function MediaBuyer() {
                             <td style={{ padding: "10px 16px", fontSize: 13 }}>{lead.produit}</td>
                             <td style={{ padding: "10px 16px", fontSize: 13, textAlign: "center" }}>{lead.quantite}</td>
                             <td style={{ padding: "10px 16px", fontSize: 13 }}>{lead.prix_unitaire}</td>
-                            <td style={{ padding: "10px 16px", fontSize: 13, fontWeight: 700, color: "#0A2463" }}>{lead.prix_total || lead.prix}</td>
+                            <td style={{ padding: "10px 16px", fontSize: 13, fontWeight: 700, color: "#1E3A5F" }}>{lead.prix_total || lead.prix}</td>
                             <td style={{ padding: "10px 16px" }}>
                               <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                                 <DrapeauBadge code={lead.marche} />
@@ -574,7 +574,7 @@ function MediaBuyer() {
             <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center" }} onClick={() => setDetailLead(null)}>
               <div style={{ background: "white", borderRadius: 16, padding: 32, width: 560, boxShadow: "0 20px 60px rgba(0,0,0,0.2)", maxHeight: "90vh", overflowY: "auto" }} onClick={e => e.stopPropagation()}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-                  <h2 style={{ margin: 0, fontSize: 17, color: "#0A2463", fontWeight: 800 }}>🔍 Détail de la commande</h2>
+                  <h2 style={{ margin: 0, fontSize: 17, color: "#1E3A5F", fontWeight: 800 }}>🔍 Détail de la commande</h2>
                   <button onClick={() => setDetailLead(null)} style={{ background: "#F3F4F6", border: "none", borderRadius: 8, width: 32, height: 32, cursor: "pointer", fontSize: 16, fontWeight: 700 }}>×</button>
                 </div>
 
@@ -608,7 +608,7 @@ function MediaBuyer() {
                   <HistoriqueList items={detailHistorique} loading={loadingHistorique} />
                 </div>
 
-                <button onClick={() => setDetailLead(null)} style={{ marginTop: 20, width: "100%", padding: "11px", background: "#0A2463", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>Fermer</button>
+                <button onClick={() => setDetailLead(null)} style={{ marginTop: 20, width: "100%", padding: "11px", background: "#1E3A5F", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>Fermer</button>
               </div>
             </div>
           )}
@@ -616,11 +616,11 @@ function MediaBuyer() {
           {/* ════ IMPORTER ════ */}
           {tab === "csv" && (
             <div style={{ background: "white", borderRadius: 16, padding: 28, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-              <h2 style={{ margin: "0 0 24px", fontSize: 16, color: "#0A2463" }}>📂 Importer des leads</h2>
+              <h2 style={{ margin: "0 0 24px", fontSize: 16, color: "#1E3A5F" }}>📂 Importer des leads</h2>
 
               {/* ✅ NOUVEAU : choix du pays obligatoire */}
               <div style={{ marginBottom: 20, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-                <span style={{ fontSize: 13, fontWeight: 700, color: "#0A2463" }}>🌍 Pays des leads :</span>
+                <span style={{ fontSize: 13, fontWeight: 700, color: "#1E3A5F" }}>🌍 Pays des leads :</span>
                 <select value={paysImport} onChange={e => setPaysImport(e.target.value)}
                   style={{ ...selectStyle, minWidth: 220, borderColor: paysImport ? "#10B981" : "#F59E0B" }}>
                   <option value="">— Choisir un pays —</option>
@@ -654,7 +654,7 @@ function MediaBuyer() {
           {tab === "stock" && (
             <div style={{ background: "white", borderRadius: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", overflow: "hidden" }}>
               <div style={{ padding: "20px 24px", borderBottom: "1px solid #E5E7EB", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-                <h2 style={{ margin: 0, fontSize: 16, color: "#0A2463", flex: 1 }}>📦 Stock disponible</h2>
+                <h2 style={{ margin: 0, fontSize: 16, color: "#1E3A5F", flex: 1 }}>📦 Stock disponible</h2>
                 <select value={filterMarche} onChange={e => setFilterMarche(e.target.value)} style={selectStyle}>
                   <option value="Tous">🌍 Tous pays</option>
                   {PAYS.map(p => <option key={p.code} value={p.code}>{p.code} — {p.label}</option>)}
@@ -711,7 +711,7 @@ function MediaBuyer() {
           {tab === "sku" && (
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: "#0A2463" }}>🏷️ Catalogue produits (SKU)</h2>
+                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: "#1E3A5F" }}>🏷️ Catalogue produits (SKU)</h2>
               </div>
               {produits.length === 0 ? (
                 <div style={{ background: "white", borderRadius: 16, padding: 48, textAlign: "center", color: "#9CA3AF", boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
@@ -726,7 +726,7 @@ function MediaBuyer() {
                         {p.photo_url ? <img src={p.photo_url} alt={p.nom} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span style={{ fontSize: 48 }}>📦</span>}
                       </div>
                       <div style={{ padding: 16 }}>
-                        <div style={{ fontWeight: 700, fontSize: 14, color: "#0A2463", marginBottom: 4 }}>{p.nom}</div>
+                        <div style={{ fontWeight: 700, fontSize: 14, color: "#1E3A5F", marginBottom: 4 }}>{p.nom}</div>
                         {p.marche && (
                           <div style={{ marginBottom: 6, display: "flex", alignItems: "center", gap: 6 }}>
                             <DrapeauBadge code={p.marche} />

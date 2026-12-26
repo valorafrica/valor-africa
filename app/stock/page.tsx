@@ -395,7 +395,7 @@ function Stock() {
         {/* ── Header + tabs ────────────────────────────────────────────────── */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
           <div>
-            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#0A2463" }}>Gestion du Stock</h1>
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#1E3A5F" }}>Gestion du Stock</h1>
             <p style={{ margin: "4px 0 0", color: "#6B7280", fontSize: 14 }}>Suivi des produits par marché</p>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
@@ -405,7 +405,7 @@ function Stock() {
               { id: "alertes", label: `⚠️ Alertes (${alertes.length})` },
               { id: "top10",   label: "🏆 Top 10" },
             ].map(t => (
-              <button key={t.id} onClick={() => setTab(t.id)} style={{ padding: "10px 20px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 13, background: tab === t.id ? "#0A2463" : "white", color: tab === t.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
+              <button key={t.id} onClick={() => setTab(t.id)} style={{ padding: "10px 20px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 13, background: tab === t.id ? "#1E3A5F" : "white", color: tab === t.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
                 {t.label}
               </button>
             ))}
@@ -524,7 +524,7 @@ function Stock() {
         ════════════════════════════════════════════════════════════════════ */}
         {tab === "ajouter" && (
           <div style={{ background: "white", borderRadius: 16, padding: 28, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-            <h2 style={{ margin: "0 0 24px", fontSize: 18, color: "#0A2463", fontWeight: 800 }}>➕ Ajouter un produit</h2>
+            <h2 style={{ margin: "0 0 24px", fontSize: 18, color: "#1E3A5F", fontWeight: 800 }}>➕ Ajouter un produit</h2>
             {success && (
               <div style={{ background: "#ECFDF5", border: "1px solid #10B981", borderRadius: 8, padding: "12px 16px", marginBottom: 20, color: "#10B981", fontWeight: 600 }}>{success}</div>
             )}
@@ -554,7 +554,7 @@ function Stock() {
               <div style={{ gridColumn: "1 / -1", borderTop: "1px solid #E5E7EB", paddingTop: 20, marginTop: 4 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#374151" }}>🏙️ Allocation par ville & société de livraison</div>
-                  <button onClick={addAllocation} style={{ padding: "7px 14px", background: "#0A2463", color: "white", border: "none", borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: "pointer" }}>+ Ajouter une ligne</button>
+                  <button onClick={addAllocation} style={{ padding: "7px 14px", background: "#1E3A5F", color: "white", border: "none", borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: "pointer" }}>+ Ajouter une ligne</button>
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 110px 36px", gap: 10, marginBottom: 8 }}>
                   {["VILLE","SOCIÉTÉ DE LIVRAISON","QUANTITÉ",""].map(h => (
@@ -587,7 +587,7 @@ function Stock() {
                 })}
                 {stockTotalNum > 0 && (
                   <div style={{ marginTop: 12, padding: "10px 16px", borderRadius: 10, background: resteNonAlloue < 0 ? "#FEF2F2" : resteNonAlloue === 0 ? "#ECFDF5" : "#FFFBEB", border: `1px solid ${resteNonAlloue < 0 ? "#EF4444" : resteNonAlloue === 0 ? "#10B981" : "#F59E0B"}`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: "#374151" }}>Total alloué : <span style={{ color: resteNonAlloue < 0 ? "#EF4444" : "#0A2463", fontWeight: 800 }}>{totalAlloue}</span> / {stockTotalNum} unités</div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: "#374151" }}>Total alloué : <span style={{ color: resteNonAlloue < 0 ? "#EF4444" : "#1E3A5F", fontWeight: 800 }}>{totalAlloue}</span> / {stockTotalNum} unités</div>
                     <div style={{ fontSize: 13, fontWeight: 700, color: resteNonAlloue < 0 ? "#EF4444" : resteNonAlloue === 0 ? "#10B981" : "#F59E0B" }}>
                       {resteNonAlloue < 0  ? `⚠️ Dépassement de ${Math.abs(resteNonAlloue)} unités !`
                        : resteNonAlloue === 0 ? "✅ Tout le stock est alloué"
@@ -602,7 +602,7 @@ function Stock() {
                 <input type="text" placeholder="Ex: Réappro prévue le..." value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} style={fieldStyle} />
               </div>
             </div>
-            <button onClick={handleSubmit} style={{ marginTop: 24, padding: "13px 36px", background: "#0A2463", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 15, cursor: "pointer" }}>
+            <button onClick={handleSubmit} style={{ marginTop: 24, padding: "13px 36px", background: "#1E3A5F", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 15, cursor: "pointer" }}>
               ➕ Ajouter le produit
             </button>
           </div>
@@ -652,7 +652,7 @@ function Stock() {
               </div>
             )}
             <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-              <h2 style={{ margin: "0 0 20px", color: "#0A2463" }}>⚠️ Stocks faibles</h2>
+              <h2 style={{ margin: "0 0 20px", color: "#1E3A5F" }}>⚠️ Stocks faibles</h2>
               {alertesBanniere.length === 0 ? (
                 <div style={{ textAlign: "center", padding: "32px 0", color: "#9CA3AF" }}>
                   <div style={{ fontSize: 40, marginBottom: 8 }}>✅</div>
@@ -686,7 +686,7 @@ function Stock() {
 
               {/* Top 10 vendus */}
               <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-                <h2 style={{ margin: "0 0 20px", fontSize: 16, color: "#0A2463" }}>🏆 Top 10 — Produits les plus vendus</h2>
+                <h2 style={{ margin: "0 0 20px", fontSize: 16, color: "#1E3A5F" }}>🏆 Top 10 — Produits les plus vendus</h2>
                 {top10Vendus.length === 0 ? (
                   <div style={{ textAlign: "center", padding: "32px 0", color: "#9CA3AF" }}><div style={{ fontSize: 40, marginBottom: 8 }}>📦</div><div>Aucune vente avec ces filtres</div></div>
                 ) : (
@@ -706,10 +706,10 @@ function Stock() {
                             <td style={{ padding: "14px 16px" }}><span style={{ width: 28, height: 28, borderRadius: "50%", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 13, background: getMedalColor(i), color: getMedalText(i) }}>{i + 1}</span></td>
                             <td style={{ padding: "14px 16px", fontWeight: 700, fontSize: 14 }}>{p.produit}</td>
                             <td style={{ padding: "14px 16px", fontSize: 13 }}>{p.marche}</td>
-                            <td style={{ padding: "14px 16px", fontSize: 14, fontWeight: 700, color: "#0A2463" }}>{p.ventes} unités</td>
+                            <td style={{ padding: "14px 16px", fontSize: 14, fontWeight: 700, color: "#1E3A5F" }}>{p.ventes} unités</td>
                             <td style={{ padding: "14px 16px", fontSize: 14, fontWeight: 700, color: "#10B981" }}>{Math.round(p.ca)}</td>
                             <td style={{ padding: "14px 16px", minWidth: 150 }}>
-                              <div style={{ background: "#F3F4F6", borderRadius: 20, height: 8, overflow: "hidden" }}><div style={{ width: `${pct}%`, height: "100%", background: i === 0 ? "#F5C518" : "#0A2463", borderRadius: 20 }} /></div>
+                              <div style={{ background: "#F3F4F6", borderRadius: 20, height: 8, overflow: "hidden" }}><div style={{ width: `${pct}%`, height: "100%", background: i === 0 ? "#F5C518" : "#1E3A5F", borderRadius: 20 }} /></div>
                               <div style={{ fontSize: 11, color: "#6B7280", marginTop: 4 }}>{pct}%</div>
                             </td>
                           </tr>
@@ -722,7 +722,7 @@ function Stock() {
 
               {/* Top 10 commandés */}
               <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-                <h2 style={{ margin: "0 0 20px", fontSize: 16, color: "#0A2463" }}>📋 Top 10 — Produits les plus commandés</h2>
+                <h2 style={{ margin: "0 0 20px", fontSize: 16, color: "#1E3A5F" }}>📋 Top 10 — Produits les plus commandés</h2>
                 {top10Commandes.length === 0 ? (
                   <div style={{ textAlign: "center", padding: "32px 0", color: "#9CA3AF" }}><div style={{ fontSize: 40, marginBottom: 8 }}>📋</div><div>Aucune commande avec ces filtres</div></div>
                 ) : (
@@ -742,7 +742,7 @@ function Stock() {
                             <td style={{ padding: "14px 16px" }}><span style={{ width: 28, height: 28, borderRadius: "50%", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 13, background: getMedalColor(i), color: getMedalText(i) }}>{i + 1}</span></td>
                             <td style={{ padding: "14px 16px", fontWeight: 700, fontSize: 14 }}>{p.produit}</td>
                             <td style={{ padding: "14px 16px", fontSize: 13 }}>{p.marche}</td>
-                            <td style={{ padding: "14px 16px", fontSize: 14, fontWeight: 700, color: "#0A2463" }}>{p.commandes} commandes</td>
+                            <td style={{ padding: "14px 16px", fontSize: 14, fontWeight: 700, color: "#1E3A5F" }}>{p.commandes} commandes</td>
                             <td style={{ padding: "14px 16px", minWidth: 150 }}>
                               <div style={{ background: "#F3F4F6", borderRadius: 20, height: 8, overflow: "hidden" }}><div style={{ width: `${pct}%`, height: "100%", background: i === 0 ? "#F5C518" : "#6366F1", borderRadius: 20 }} /></div>
                               <div style={{ fontSize: 11, color: "#6B7280", marginTop: 4 }}>{pct}%</div>
@@ -757,7 +757,7 @@ function Stock() {
 
               {/* Top 10 stock */}
               <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-                <h2 style={{ margin: "0 0 20px", fontSize: 16, color: "#0A2463" }}>📦 Top 10 — Produits avec le plus de stock</h2>
+                <h2 style={{ margin: "0 0 20px", fontSize: 16, color: "#1E3A5F" }}>📦 Top 10 — Produits avec le plus de stock</h2>
                 {top10Stock.length === 0 ? (
                   <div style={{ textAlign: "center", padding: "32px 0", color: "#9CA3AF" }}><div style={{ fontSize: 40, marginBottom: 8 }}>📦</div><div>Aucun stock enregistré</div></div>
                 ) : (
@@ -787,7 +787,7 @@ function Stock() {
                               </span>
                             </td>
                             <td style={{ padding: "14px 16px", minWidth: 150 }}>
-                              <div style={{ background: "#F3F4F6", borderRadius: 20, height: 8, overflow: "hidden" }}><div style={{ width: `${pct}%`, height: "100%", background: i === 0 ? "#10B981" : "#0A2463", borderRadius: 20 }} /></div>
+                              <div style={{ background: "#F3F4F6", borderRadius: 20, height: 8, overflow: "hidden" }}><div style={{ width: `${pct}%`, height: "100%", background: i === 0 ? "#10B981" : "#1E3A5F", borderRadius: 20 }} /></div>
                               <div style={{ fontSize: 11, color: "#6B7280", marginTop: 4 }}>{pct}%</div>
                             </td>
                           </tr>

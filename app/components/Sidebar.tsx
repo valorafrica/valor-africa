@@ -76,7 +76,7 @@ export default function Sidebar({ role }: { role: string }) {
     <div style={{
       width: collapsed ? 60 : 240,
       minHeight: "100vh",
-      background: "#01081B",
+      background: "linear-gradient(180deg, #1E3A5F 0%, #152D4A 100%)",
       display: "flex", flexDirection: "column",
       transition: "width 0.3s",
       position: "fixed", left: 0, top: 0, bottom: 0,

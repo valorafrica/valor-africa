@@ -192,7 +192,7 @@ function Dashboard() {
 
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#0A2463" }}>Tableau de bord</h1>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#1E3A5F" }}>Tableau de bord</h1>
           <div style={{ display: "flex", gap: 8 }}>
             {[
               { id: "dashboard", label: "📊 Dashboard" },
@@ -200,7 +200,7 @@ function Dashboard() {
               { id: "charges",   label: `💸 Charges (${charges.length})` },
               { id: "stock",     label: "📦 Stock" },
             ].map(t => (
-              <button key={t.id} onClick={() => setTab(t.id)} style={{ padding: "10px 20px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 13, background: tab === t.id ? "#0A2463" : "white", color: tab === t.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
+              <button key={t.id} onClick={() => setTab(t.id)} style={{ padding: "10px 20px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 13, background: tab === t.id ? "#1E3A5F" : "white", color: tab === t.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
                 {t.label}
               </button>
             ))}
@@ -213,7 +213,7 @@ function Dashboard() {
           <div>
             <div style={{ display: "flex", gap: 8, marginBottom: 20 }}>
               {["aujourd'hui", "semaine", "mois", "annee"].map(p => (
-                <button key={p} onClick={() => setDashPeriode(p)} style={{ padding: "7px 16px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 12, background: dashPeriode === p ? "#0A2463" : "white", color: dashPeriode === p ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
+                <button key={p} onClick={() => setDashPeriode(p)} style={{ padding: "7px 16px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 12, background: dashPeriode === p ? "#1E3A5F" : "white", color: dashPeriode === p ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
                   {p === "aujourd'hui" ? "Aujourd'hui" : p === "semaine" ? "7 jours" : p === "mois" ? "30 jours" : "Année"}
                 </button>
               ))}
@@ -239,7 +239,7 @@ function Dashboard() {
 
             <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 20, marginBottom: 20 }}>
               <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-                <h3 style={{ margin: "0 0 20px", fontSize: 14, fontWeight: 700, color: "#0A2463" }}>📈 Évolution 7 jours</h3>
+                <h3 style={{ margin: "0 0 20px", fontSize: 14, fontWeight: 700, color: "#1E3A5F" }}>📈 Évolution 7 jours</h3>
                 <div style={{ display: "flex", alignItems: "flex-end", gap: 8, height: 140 }}>
                   {evolutionJours.map((j, idx) => (
                     <div key={idx} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
@@ -263,7 +263,7 @@ function Dashboard() {
                 </div>
               </div>
               <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-                <h3 style={{ margin: "0 0 16px", fontSize: 14, fontWeight: 700, color: "#0A2463" }}>⚠️ Alertes Stock</h3>
+                <h3 style={{ margin: "0 0 16px", fontSize: 14, fontWeight: 700, color: "#1E3A5F" }}>⚠️ Alertes Stock</h3>
                 {alertes.length === 0 ? (
                   <div style={{ textAlign: "center", padding: "20px 0", color: "#9CA3AF" }}><div style={{ fontSize: 32, marginBottom: 8 }}>✅</div><div style={{ fontSize: 12 }}>Aucune alerte</div></div>
                 ) : alertes.map(s => {
@@ -291,7 +291,7 @@ function Dashboard() {
                   <div key={code} style={{ background: "white", borderRadius: 16, padding: 20, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", borderLeft: `4px solid ${cfg[code].bg}` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
                       <span style={{ fontSize: 22 }}>{cfg[code].flag}</span>
-                      <span style={{ fontWeight: 700, fontSize: 15, color: "#0A2463" }}>{cfg[code].nom}</span>
+                      <span style={{ fontWeight: 700, fontSize: 15, color: "#1E3A5F" }}>{cfg[code].nom}</span>
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 10 }}>
                       {[["Total", mLeads.length, "#3B82F6"], ["Confirmés", mConf, "#10B981"], ["Livrés", mLiv, "#064E3B"], ["CA", mCA.toLocaleString(), "#6366F1"]].map(([k, v, c]) => (
@@ -307,7 +307,7 @@ function Dashboard() {
             </div>
 
             <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-              <h3 style={{ margin: "0 0 16px", fontSize: 14, fontWeight: 700, color: "#0A2463" }}>📋 Derniers leads</h3>
+              <h3 style={{ margin: "0 0 16px", fontSize: 14, fontWeight: 700, color: "#1E3A5F" }}>📋 Derniers leads</h3>
               <div style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse" }}>
                   <thead>
@@ -358,7 +358,7 @@ function Dashboard() {
                 <option value="Inactif">⏸️ Inactifs</option>
               </select>
               <div style={{ fontSize: 12, color: "#6B7280" }}>{produitsFiltres.length} produit{produitsFiltres.length > 1 ? "s" : ""}</div>
-              <button onClick={openAddSKU} style={{ marginLeft: "auto", padding: "10px 20px", background: "#0A2463", color: "white", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
+              <button onClick={openAddSKU} style={{ marginLeft: "auto", padding: "10px 20px", background: "#1E3A5F", color: "white", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
                 ➕ Ajouter un produit
               </button>
             </div>
@@ -385,7 +385,7 @@ function Dashboard() {
                         <DrapeauBadge code={p.marche} />
                       </div>
                       {p.description && <div style={{ fontSize: 12, color: "#6B7280", marginBottom: 10, lineHeight: 1.4 }}>{p.description}</div>}
-                      <div style={{ fontSize: 18, fontWeight: 800, color: "#0A2463", marginBottom: 14 }}>{p.prix_unitaire ? Number(p.prix_unitaire).toLocaleString() : "—"}</div>
+                      <div style={{ fontSize: 18, fontWeight: 800, color: "#1E3A5F", marginBottom: 14 }}>{p.prix_unitaire ? Number(p.prix_unitaire).toLocaleString() : "—"}</div>
                       <div style={{ display: "flex", gap: 8 }}>
                         <button onClick={() => openEditSKU(p)} style={{ flex: 1, padding: "8px", background: "#EFF6FF", color: "#3B82F6", border: "none", borderRadius: 8, fontWeight: 600, fontSize: 12, cursor: "pointer" }}>✏️ Modifier</button>
                         <button onClick={() => toggleActif(p)} style={{ flex: 1, padding: "8px", background: p.actif ? "#FFFBEB" : "#ECFDF5", color: p.actif ? "#F59E0B" : "#10B981", border: "none", borderRadius: 8, fontWeight: 600, fontSize: 12, cursor: "pointer" }}>
@@ -432,7 +432,7 @@ function Dashboard() {
                 🔄 Reset
               </button>
               <div style={{ fontSize: 12, color: "#6B7280", alignSelf: "flex-end" }}>{chargesFiltres.length} ligne{chargesFiltres.length > 1 ? "s" : ""}</div>
-              <button onClick={openAddCharge} style={{ marginLeft: "auto", padding: "10px 20px", background: "#0A2463", color: "white", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer", alignSelf: "flex-end" }}>
+              <button onClick={openAddCharge} style={{ marginLeft: "auto", padding: "10px 20px", background: "#1E3A5F", color: "white", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer", alignSelf: "flex-end" }}>
                 ➕ Ajouter une ligne
               </button>
             </div>
@@ -442,7 +442,7 @@ function Dashboard() {
               <div style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 900 }}>
                   <thead>
-                    <tr style={{ background: "#0A2463" }}>
+                    <tr style={{ background: "#1E3A5F" }}>
                       {["Marché", "Ville", "Sté livraison", "VoIP", "Frais liv.", "Hors zones", "Échecs", "Dépl. dépôt", "Caution", "Sal. livreurs", "Transitaire", "Notes", "Actions"].map(h => (
                         <th key={h} style={{ padding: "12px 14px", textAlign: "left", fontSize: 11, color: "white", fontWeight: 600, whiteSpace: "nowrap" }}>{h}</th>
                       ))}
@@ -485,7 +485,7 @@ function Dashboard() {
         {tab === "stock" && (
           <div style={{ background: "white", borderRadius: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", overflow: "hidden" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid #E5E7EB" }}>
-              <h2 style={{ margin: 0, fontSize: 16, color: "#0A2463" }}>📦 Stock global</h2>
+              <h2 style={{ margin: 0, fontSize: 16, color: "#1E3A5F" }}>📦 Stock global</h2>
             </div>
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
@@ -528,7 +528,7 @@ function Dashboard() {
           <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <div style={{ background: "white", borderRadius: 16, padding: 28, width: 560, maxHeight: "90vh", overflowY: "auto", boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-                <h2 style={{ margin: 0, fontSize: 18, color: "#0A2463" }}>{editProduit ? "✏️ Modifier le produit" : "➕ Ajouter un produit"}</h2>
+                <h2 style={{ margin: 0, fontSize: 18, color: "#1E3A5F" }}>{editProduit ? "✏️ Modifier le produit" : "➕ Ajouter un produit"}</h2>
                 <button onClick={() => setShowSKUModal(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "#9CA3AF" }}>✕</button>
               </div>
               <div style={{ marginBottom: 20 }}>
@@ -571,7 +571,7 @@ function Dashboard() {
                 </div>
               </div>
               <div style={{ display: "flex", gap: 12, marginTop: 20 }}>
-                <button onClick={saveSKU} disabled={savingSKU} style={{ flex: 1, padding: "13px", background: savingSKU ? "#9CA3AF" : "#0A2463", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
+                <button onClick={saveSKU} disabled={savingSKU} style={{ flex: 1, padding: "13px", background: savingSKU ? "#9CA3AF" : "#1E3A5F", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
                   {savingSKU ? "⏳..." : editProduit ? "💾 Sauvegarder" : "➕ Ajouter"}
                 </button>
                 <button onClick={() => setShowSKUModal(false)} style={{ padding: "13px 20px", background: "#F3F4F6", color: "#374151", border: "none", borderRadius: 10, fontWeight: 600, cursor: "pointer" }}>Annuler</button>
@@ -585,7 +585,7 @@ function Dashboard() {
           <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <div style={{ background: "white", borderRadius: 16, padding: 28, width: "85vw", maxWidth: 800, maxHeight: "90vh", overflowY: "auto", boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-                <h2 style={{ margin: 0, fontSize: 18, color: "#0A2463" }}>
+                <h2 style={{ margin: 0, fontSize: 18, color: "#1E3A5F" }}>
                   {editCharge ? "✏️ Modifier les charges" : "➕ Ajouter une ligne de charges"}
                 </h2>
                 <button onClick={() => setShowChargeModal(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "#9CA3AF" }}>✕</button>
@@ -640,7 +640,7 @@ function Dashboard() {
               </div>
 
               <div style={{ display: "flex", gap: 12 }}>
-                <button onClick={saveCharge} disabled={savingCharge} style={{ flex: 1, padding: "13px", background: savingCharge ? "#9CA3AF" : "#0A2463", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
+                <button onClick={saveCharge} disabled={savingCharge} style={{ flex: 1, padding: "13px", background: savingCharge ? "#9CA3AF" : "#1E3A5F", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
                   {savingCharge ? "⏳ Sauvegarde..." : editCharge ? "💾 Sauvegarder" : "➕ Ajouter"}
                 </button>
                 <button onClick={() => setShowChargeModal(false)} style={{ padding: "13px 20px", background: "#F3F4F6", color: "#374151", border: "none", borderRadius: 10, fontWeight: 600, cursor: "pointer" }}>Annuler</button>

@@ -114,7 +114,7 @@ function Affectation() {
     <div style={{ display: "flex", minHeight: "100vh", background: "#F0F4F8" }}>
       <Sidebar role="manager" />
       <div style={{ marginLeft: 240, flex: 1, padding: 32 }}>
-        <h1 style={{ margin: "0 0 4px", fontSize: 24, fontWeight: 800, color: "#0A2463" }}>Affectation des commandes</h1>
+        <h1 style={{ margin: "0 0 4px", fontSize: 24, fontWeight: 800, color: "#1E3A5F" }}>Affectation des commandes</h1>
         <p style={{ margin: "0 0 24px", color: "#6B7280", fontSize: 14 }}>
           Une commande va seulement à un CRC du même pays. Maximum {PLAFOND} commandes à traiter (Nouveau + Non confirmé) par CRC.
         </p>
@@ -129,7 +129,7 @@ function Affectation() {
             const plein = n >= PLAFOND;
             return (
               <div key={c.auth_id} style={{ background: "white", borderRadius: 12, padding: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", borderTop: `3px solid ${plein ? "#EF4444" : "#10B981"}` }}>
-                <div style={{ fontWeight: 700, fontSize: 13, color: "#0A2463" }}>{c.nom}</div>
+                <div style={{ fontWeight: 700, fontSize: 13, color: "#1E3A5F" }}>{c.nom}</div>
                 <div style={{ fontSize: 11, color: "#6B7280", marginBottom: 6 }}>Pays : {c.marche}</div>
                 <div style={{ fontSize: 22, fontWeight: 800, color: plein ? "#EF4444" : "#10B981" }}>{n} / {PLAFOND}</div>
               </div>
@@ -161,7 +161,7 @@ function Affectation() {
             <option value="">— Choisir un CRC —</option>
             {crcs.map(c => <option key={c.auth_id} value={c.auth_id}>{c.nom} ({c.marche}) — {charge(c.auth_id)}/{PLAFOND}</option>)}
           </select>
-          <button onClick={affecter} disabled={loading} style={bouton("#0A2463")}>Affecter ({choisis.length})</button>
+          <button onClick={affecter} disabled={loading} style={bouton("#1E3A5F")}>Affecter ({choisis.length})</button>
           <span style={{ fontSize: 12, color: "#6B7280" }}>{visibles.length} commande{visibles.length > 1 ? "s" : ""} affichée{visibles.length > 1 ? "s" : ""}</span>
           <button onClick={() => appeler({ action: "auto" })} disabled={loading} style={{ ...bouton("#6366F1"), marginLeft: "auto" }}>⚡ Répartir automatiquement</button>
         </div>
@@ -190,7 +190,7 @@ function Affectation() {
                   <td style={{ padding: "10px 16px", fontSize: 13, color: "#111827" }}>{codePays(l.marche)}</td>
                   <td style={{ padding: "10px 16px", fontSize: 13, color: "#111827" }}>{initCap(l.ville)}</td>
                   <td style={{ padding: "10px 16px", fontSize: 12, color: "#111827" }}>{statutEff(l)}</td>
-                  <td style={{ padding: "10px 16px", fontSize: 12, color: l.crc_agent_nom ? "#0A2463" : "#9CA3AF" }}>{l.crc_agent_nom || "Non affectée"}</td>
+                  <td style={{ padding: "10px 16px", fontSize: 12, color: l.crc_agent_nom ? "#1E3A5F" : "#9CA3AF" }}>{l.crc_agent_nom || "Non affectée"}</td>
                 </tr>
               ))}
             </tbody>
