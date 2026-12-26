@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Valor Africa CRM",
+  title: "Nexora CRM",
   description: "Plateforme de gestion des opérations",
 };
 

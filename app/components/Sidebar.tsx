@@ -91,7 +91,7 @@ export default function Sidebar({ role }: { role: string }) {
         display: "flex", alignItems: "center",
         justifyContent: collapsed ? "center" : "space-between"
       }}>
-        {!collapsed && <img src="/logo.svg" alt="Valor Africa" style={{ height: 45, width: "auto" }} />}
+        {!collapsed && <img src="/logo.svg" alt="Nexora" style={{ height: 45, width: "auto" }} />}
         {collapsed  && <span style={{ fontSize: 24 }}>🌍</span>}
         <button onClick={() => setCollapsed(!collapsed)} style={{
           background: "none", border: "none", cursor: "pointer",

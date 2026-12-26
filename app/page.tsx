@@ -179,7 +179,7 @@ export default function Home() {
           }}>
             <img
               src="/logo.svg"
-              alt="Valor Africa"
+              alt="Nexora"
               style={{ height: 90, width: "auto" }}
             />
           </div>
