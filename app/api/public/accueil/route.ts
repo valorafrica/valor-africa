@@ -93,7 +93,7 @@ export async function GET(req: NextRequest) {
       .filter(Boolean);
 
   const paysBoutique = codePays(shop.country_code);
-  const publies = (prods.data || []).filter((p) => apercu || p.status === "active").map((p) => p.id);
+  const publies = (prods.data || []).filter((p) => apercu || p.status === "published").map((p) => p.id);
 
   const products = (liens || [])
     .filter((l) => publies.includes(l.product_id))

@@ -58,7 +58,7 @@ async function trouverProduit(liens: any[], produitSlug: string, apercu: boolean
   if (!cible) return null;
   const { data: prod } = await supabaseAdmin
     .from("ec_products").select("id, status, unit_label, offers").eq("id", cible.product_id).maybeSingle();
-  if (!prod || (prod.status !== "active" && !apercu)) return null;
+  if (!prod || (prod.status !== "published" && !apercu)) return null;
   return {
     ...cible,
     unit_label: prod.unit_label || "",
@@ -74,7 +74,7 @@ async function listeProduits(shop: any, liens: any[], apercu: boolean) {
     supabaseAdmin.from("ec_product_translations").select("product_id, language_code, name, slug").in("product_id", ids),
     supabaseAdmin.from("ec_product_images").select("product_id, storage_path, is_main, position").in("product_id", ids).order("position"),
   ]);
-  const publies = (prods.data || []).filter((p) => apercu || p.status === "active").map((p) => p.id);
+  const publies = (prods.data || []).filter((p) => apercu || p.status === "published").map((p) => p.id);
   return liens
     .filter((l) => publies.includes(l.product_id))
     .map((l) => {
