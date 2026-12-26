@@ -178,7 +178,7 @@ export default function Home() {
             marginBottom: 16,
           }}>
             <img
-              src="/logo.svg"
+              src="/logo-login.svg"
               alt="Nexora"
               style={{ height: 90, width: "auto" }}
             />
