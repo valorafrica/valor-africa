@@ -43,7 +43,7 @@ export default function Home() {
   return (
     <div style={{
       minHeight: "100vh",
-      background: "linear-gradient(135deg, #1E3A5F 0%, #2E6DA4 50%, #1a5276 100%)",
+      background: "linear-gradient(135deg, #0A2463 0%, #2E6DA4 50%, #1a5276 100%)",
       display: "flex", alignItems: "center", justifyContent: "center",
       fontFamily: "Arial, sans-serif",
       position: "relative",
@@ -239,7 +239,7 @@ export default function Home() {
           disabled={loading}
           style={{
             width: "100%", padding: "14px",
-            background: loading ? "#9CA3AF" : "linear-gradient(135deg, #1E3A5F, #2E6DA4)",
+            background: loading ? "#9CA3AF" : "linear-gradient(135deg, #0A2463, #2E6DA4)",
             color: "white", border: "none", borderRadius: 10,
             fontSize: 16, fontWeight: 700,
             cursor: loading ? "not-allowed" : "pointer",

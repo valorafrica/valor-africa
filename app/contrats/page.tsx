@@ -263,12 +263,12 @@ function Contrats() {
       <TopBar recherche={recherche} onRecherche={setRecherche} showRecherche={false} />
       <div style={{ marginLeft: 240, flex: 1, padding: 32, paddingTop: 80 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#1E3A5F" }}>📄 Contrats</h1>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#0A2463" }}>📄 Contrats</h1>
           {!form && (
             <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
               <span style={{ fontSize: 12, color: "#6B7280", fontWeight: 600 }}>➕ Nouveau partenaire :</span>
               {Object.entries(TYPES_PARTENAIRE).map(([k, t]) => (
-                <button key={k} onClick={() => nouveau(k)} style={btn("#1E3A5F")}>{t.label}</button>
+                <button key={k} onClick={() => nouveau(k)} style={btn("#0A2463")}>{t.label}</button>
               ))}
             </div>
           )}
@@ -282,8 +282,8 @@ function Contrats() {
 
         {/* ───── Formulaire partenaire ───── */}
         {form && def && (
-          <div style={{ ...card, border: "2px solid #1E3A5F" }}>
-            <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#1E3A5F" }}>
+          <div style={{ ...card, border: "2px solid #0A2463" }}>
+            <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#0A2463" }}>
               {form.id ? "✏️ Modifier" : "➕ Nouveau"} partenaire : {def.label}
             </h3>
             <div style={{ fontSize: 12, color: "#6B7280", marginBottom: 16 }}>
@@ -295,7 +295,7 @@ function Contrats() {
             </div>
             {groupes.map(g => (
               <div key={g} style={{ marginBottom: 16 }}>
-                {g && <div style={{ fontSize: 13, fontWeight: 800, color: "#1E3A5F", margin: "8px 0 10px", borderBottom: "1px solid #E5E7EB", paddingBottom: 4 }}>{g}</div>}
+                {g && <div style={{ fontSize: 13, fontWeight: 800, color: "#0A2463", margin: "8px 0 10px", borderBottom: "1px solid #E5E7EB", paddingBottom: 4 }}>{g}</div>}
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 14 }}>
                   {def.champs.filter((c: any) => (c.groupe || "") === g && champVisible(c, form.valeurs)).map(rendreChamp)}
                 </div>
@@ -303,7 +303,7 @@ function Contrats() {
             ))}
             <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap" }}>
               <button onClick={() => enregistrer(false)} disabled={loading} style={btn("#F3F4F6", "#374151")}>💾 Enregistrer</button>
-              <button onClick={() => enregistrer(true)} disabled={loading} style={btn("#1E3A5F")}>💾 Enregistrer et préparer le contrat</button>
+              <button onClick={() => enregistrer(true)} disabled={loading} style={btn("#0A2463")}>💾 Enregistrer et préparer le contrat</button>
               <button onClick={() => setForm(null)} disabled={loading} style={btn("white", "#6B7280")}>Annuler</button>
             </div>
           </div>
@@ -311,7 +311,7 @@ function Contrats() {
 
         {/* ───── Nouveau contrat ───── */}
         <div style={card}>
-          <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "#1E3A5F" }}>Nouveau contrat</h3>
+          <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "#0A2463" }}>Nouveau contrat</h3>
           <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", gap: 16 }}>
             <div>
               <label style={labelStyle}>Partenaire</label>
@@ -356,7 +356,7 @@ function Contrats() {
               👁️ Aperçu
             </button>
             <button onClick={generer} disabled={loading || blocs.length === 0 || missing.length > 0}
-              style={{ padding: "12px 24px", background: (loading || blocs.length === 0 || missing.length > 0) ? "#9CA3AF" : "#1E3A5F", color: "white", border: "none", borderRadius: 10, fontWeight: 700, cursor: "pointer" }}>
+              style={{ padding: "12px 24px", background: (loading || blocs.length === 0 || missing.length > 0) ? "#9CA3AF" : "#0A2463", color: "white", border: "none", borderRadius: 10, fontWeight: 700, cursor: "pointer" }}>
               {loading ? "Patientez..." : "📄 Générer le PDF"}
             </button>
           </div>
@@ -364,7 +364,7 @@ function Contrats() {
 
         {blocs.length > 0 && (
           <div style={card}>
-            <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#1E3A5F" }}>Aperçu</h3>
+            <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#0A2463" }}>Aperçu</h3>
             {infoApercu && (
               <div style={{ fontSize: 12, color: "#6B7280", marginBottom: 12 }}>
                 Référence : <b>{infoApercu.ref}</b> ·{" "}
@@ -382,7 +382,7 @@ function Contrats() {
         {/* ───── Gestion des partenaires ───── */}
         <div style={card}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
-            <h3 style={{ margin: 0, fontSize: 16, color: "#1E3A5F" }}>👥 Partenaires</h3>
+            <h3 style={{ margin: 0, fontSize: 16, color: "#0A2463" }}>👥 Partenaires</h3>
             <label style={{ fontSize: 12, color: "#6B7280" }}>
               <input type="checkbox" checked={voirTous} onChange={e => setVoirTous(e.target.checked)} /> Afficher aussi les désactivés
             </label>
@@ -418,7 +418,7 @@ function Contrats() {
         {/* ───── Vérification des paramètres ───── */}
         <div style={card}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <h3 style={{ margin: 0, fontSize: 16, color: "#1E3A5F" }}>🔧 Paramètres NEXORA et cachet</h3>
+            <h3 style={{ margin: 0, fontSize: 16, color: "#0A2463" }}>🔧 Paramètres NEXORA et cachet</h3>
             <button onClick={verifierParametres} disabled={loading} style={btn("#F3F4F6", "#374151")}>Vérifier</button>
           </div>
           {diag && (
@@ -442,7 +442,7 @@ function Contrats() {
 
         {/* ───── Historique ───── */}
         <div style={card}>
-          <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "#1E3A5F" }}>🕐 Historique</h3>
+          <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "#0A2463" }}>🕐 Historique</h3>
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead>
               <tr style={{ background: "#F9FAFB" }}>

@@ -105,7 +105,7 @@ function ChargesTable() {
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 900 }}>
           <thead>
-            <tr style={{ background: "#1E3A5F" }}>
+            <tr style={{ background: "#0A2463" }}>
               {["Pays","Ville","Sté livraison","VoIP","Frais liv.","Hors zones","Échecs","Dépl. dépôt","Caution","Sal. livreurs","Transitaire","Notes"].map(h => (
                 <th key={h} style={{ padding: "12px 14px", textAlign: "left", fontSize: 11, color: "white", fontWeight: 600, whiteSpace: "nowrap" }}>{h}</th>
               ))}
@@ -363,7 +363,7 @@ function Comptable() {
 
   const inputStyle: any  = { width: "100%", padding: "9px 12px", border: "1.5px solid #E5E7EB", borderRadius: 8, fontSize: 13, outline: "none", boxSizing: "border-box" };
   const labelStyle: any  = { fontSize: 12, fontWeight: 600, color: "#374151", display: "block", marginBottom: 4 };
-  const thStyle: any     = { padding: "10px 12px", textAlign: "left", fontSize: 11, color: "white", fontWeight: 600, whiteSpace: "nowrap", background: "#1E3A5F" };
+  const thStyle: any     = { padding: "10px 12px", textAlign: "left", fontSize: 11, color: "white", fontWeight: 600, whiteSpace: "nowrap", background: "#0A2463" };
   const tdStyle: any     = { padding: "9px 12px", fontSize: 12, borderBottom: "1px solid #F3F4F6", whiteSpace: "nowrap" };
   const fieldStyle: any  = { width: "100%", padding: "8px 12px", border: "1.5px solid #E5E7EB", borderRadius: 8, fontSize: 13, outline: "none", boxSizing: "border-box" };
   const selectStyle: any = { padding: "8px 12px", border: "1.5px solid #E5E7EB", borderRadius: 8, fontSize: 13, outline: "none", background: "white", cursor: "pointer" };
@@ -375,7 +375,7 @@ function Comptable() {
 
         {/* Header */}
         <div style={{ marginBottom: 24 }}>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#1E3A5F" }}>Comptabilité</h1>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#0A2463" }}>Comptabilité</h1>
           <p style={{ margin: "4px 0 0", color: "#6B7280", fontSize: 14 }}>Rapport financier et suivi des paiements</p>
         </div>
 
@@ -441,7 +441,7 @@ function Comptable() {
                 <div style={{ background: soldeFinal >= 0 ? "#ECFDF5" : "#FEF2F2", borderRadius: 10, padding: "8px 16px", fontSize: 13, fontWeight: 800, color: colorSolde(soldeFinal) }}>
                   💰 Solde : {formatNum(soldeFinal)}
                 </div>
-                <button onClick={openAdd} style={{ padding: "10px 20px", background: "#1E3A5F", color: "white", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
+                <button onClick={openAdd} style={{ padding: "10px 20px", background: "#0A2463", color: "white", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
                   ➕ Ajouter une ligne
                 </button>
               </div>
@@ -450,7 +450,7 @@ function Comptable() {
             {/* Tableau recettes */}
             <div style={{ background: "white", borderRadius: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", overflow: "hidden", marginBottom: 24 }}>
               <div style={{ padding: "14px 20px", borderBottom: "1px solid #E5E7EB", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <h2 style={{ margin: 0, fontSize: 15, color: "#1E3A5F", fontWeight: 700 }}>
+                <h2 style={{ margin: 0, fontSize: 15, color: "#0A2463", fontWeight: 700 }}>
                   📈 Recettes — {paysActuel?.label || marche}
                   {filtrePartenaire !== "Tous" && <span style={{ fontSize: 12, color: "#6B7280", fontWeight: 400, marginLeft: 8 }}>· {filtrePartenaire}</span>}
                 </h2>
@@ -487,7 +487,7 @@ function Comptable() {
                         <td style={{ ...tdStyle, textAlign: "center" }}>{l.nb_livraisons||0}</td>
                         <td style={{ ...tdStyle, color: "#10B981", fontWeight: 600 }}>{formatNum(Number(l.encaissement)||0)}</td>
                         <td style={{ ...tdStyle, color: "#6366F1" }}>{formatNum(Number(l.recette_externe)||0)}</td>
-                        <td style={{ ...tdStyle, fontWeight: 700, color: "#1E3A5F" }}>{formatNum(l.total_recette||0)}</td>
+                        <td style={{ ...tdStyle, fontWeight: 700, color: "#0A2463" }}>{formatNum(l.total_recette||0)}</td>
                         <td style={{ ...tdStyle, color: "#EF4444" }}>{formatNum(Number(l.frais_livraison)||0)}</td>
                         <td style={{ ...tdStyle, color: "#F97316" }}>{formatNum(Number(l.autres_charges)||0)}</td>
                         <td style={{ ...tdStyle, fontWeight: 700, color: colorSolde(l.difference) }}>{formatNum(l.difference)}</td>
@@ -507,7 +507,7 @@ function Comptable() {
 
                     {/* Totaux */}
                     {lignesCalculees.length > 0 && (
-                      <tr style={{ background: "#1E3A5F" }}>
+                      <tr style={{ background: "#0A2463" }}>
                         <td colSpan={2} style={{ ...tdStyle, color: "white", fontWeight: 800, borderBottom: "none" }}>TOTAUX</td>
                         <td style={{ ...tdStyle, color: "white", fontWeight: 800, textAlign: "center", borderBottom: "none" }}>{totalNbLiv}</td>
                         <td style={{ ...tdStyle, color: "#86EFAC", fontWeight: 800, borderBottom: "none" }}>{formatNum(totalEnc)}</td>
@@ -704,7 +704,7 @@ function Comptable() {
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 20 }}>
               <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-                <h3 style={{ margin: "0 0 16px", fontSize: 15, color: "#1E3A5F" }}>📊 Par catégorie</h3>
+                <h3 style={{ margin: "0 0 16px", fontSize: 15, color: "#0A2463" }}>📊 Par catégorie</h3>
                 {depensesParCat.length === 0
                   ? <div style={{ textAlign: "center", color: "#9CA3AF", padding: "24px 0" }}>Aucune dépense</div>
                   : depensesParCat.map(d => (
@@ -721,7 +721,7 @@ function Comptable() {
                 }
               </div>
               <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-                <h3 style={{ margin: "0 0 16px", fontSize: 15, color: "#1E3A5F" }}>🌍 Par pays</h3>
+                <h3 style={{ margin: "0 0 16px", fontSize: 15, color: "#0A2463" }}>🌍 Par pays</h3>
                 {depensesParPays.length === 0
                   ? <div style={{ textAlign: "center", color: "#9CA3AF", padding: "24px 0" }}>Aucune dépense</div>
                   : depensesParPays.map(d => (
@@ -744,7 +744,7 @@ function Comptable() {
 
             <div style={{ background: "white", borderRadius: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", overflow: "hidden" }}>
               <div style={{ padding: "16px 20px", borderBottom: "1px solid #E5E7EB", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-                <h2 style={{ margin: 0, fontSize: 15, color: "#1E3A5F", flex: 1 }}>💸 Toutes les dépenses</h2>
+                <h2 style={{ margin: 0, fontSize: 15, color: "#0A2463", flex: 1 }}>💸 Toutes les dépenses</h2>
                 <select value={filtreDepensePays} onChange={e => setFiltreDepensePays(e.target.value)} style={selectStyle}>
                   <option value="Tous">🌍 Tous pays</option>
                   {PAYS.map(p => <option key={p.code} value={p.code}>{p.code} — {p.label}</option>)}
@@ -823,7 +823,7 @@ function Comptable() {
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
               {[
-                { label: "Total à recevoir", value: totalAttendu.toLocaleString("fr-FR"), color: "#1E3A5F" },
+                { label: "Total à recevoir", value: totalAttendu.toLocaleString("fr-FR"), color: "#0A2463" },
                 { label: "Déjà reçu",        value: totalRecu.toLocaleString("fr-FR"),    color: "#10B981" },
                 { label: "Reste en attente", value: totalReste.toLocaleString("fr-FR"),   color: totalReste > 0 ? "#EF4444" : "#10B981" },
               ].map(c => (
@@ -835,7 +835,7 @@ function Comptable() {
             </div>
             <div style={{ background: "white", borderRadius: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", overflow: "hidden" }}>
               <div style={{ padding: "20px 24px", borderBottom: "1px solid #E5E7EB", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <h2 style={{ margin: 0, fontSize: 16, color: "#1E3A5F" }}>📅 Virements attendus par société</h2>
+                <h2 style={{ margin: 0, fontSize: 16, color: "#0A2463" }}>📅 Virements attendus par société</h2>
                 <span style={{ fontSize: 12, background: "#DBEAFE", color: "#1D4ED8", padding: "4px 10px", borderRadius: 20, fontWeight: 600 }}>✏️ Modifiable</span>
               </div>
               <table style={{ width: "100%", borderCollapse: "collapse" }}>
@@ -858,7 +858,7 @@ function Comptable() {
                     return (
                       <tr key={soc} style={{ background: isEditing ? "#F0F9FF" : i%2 ? "#FAFAFA" : "white", borderBottom: "1px solid #F3F4F6" }}>
                         <td style={{ padding: "14px 16px", fontWeight: 700, fontSize: 14 }}>{soc}</td>
-                        <td style={{ padding: "14px 16px", fontSize: 14, fontWeight: 600, color: "#1E3A5F" }}>{v.attendu.toLocaleString("fr-FR")}</td>
+                        <td style={{ padding: "14px 16px", fontSize: 14, fontWeight: 600, color: "#0A2463" }}>{v.attendu.toLocaleString("fr-FR")}</td>
                         <td style={{ padding: "10px 16px" }}>
                           {isEditing
                             ? <input type="number" value={v.recu||""} onChange={e => setVirementData(prev => ({ ...prev, [soc]: { ...prev[soc], recu: Number(e.target.value) } }))} style={{ ...fieldStyle, width: 120 }} placeholder="0" />
@@ -906,7 +906,7 @@ function Comptable() {
                 </tbody>
               </table>
               <div style={{ padding: "16px 24px", borderTop: "2px solid #E5E7EB", background: "#F9FAFB", display: "flex", gap: 32, alignItems: "center" }}>
-                <div style={{ fontSize: 13, fontWeight: 600 }}>Total attendu : <span style={{ color: "#1E3A5F", fontWeight: 800 }}>{totalAttendu.toLocaleString("fr-FR")}</span></div>
+                <div style={{ fontSize: 13, fontWeight: 600 }}>Total attendu : <span style={{ color: "#0A2463", fontWeight: 800 }}>{totalAttendu.toLocaleString("fr-FR")}</span></div>
                 <div style={{ fontSize: 13, fontWeight: 600 }}>Total reçu : <span style={{ color: "#10B981", fontWeight: 800 }}>{totalRecu.toLocaleString("fr-FR")}</span></div>
                 <div style={{ fontSize: 13, fontWeight: 600 }}>Reste : <span style={{ color: totalReste > 0 ? "#EF4444" : "#10B981", fontWeight: 800 }}>{totalReste.toLocaleString("fr-FR")}</span></div>
                 <div style={{ marginLeft: "auto" }}>
@@ -926,7 +926,7 @@ function Comptable() {
         {tab === "charges" && (
           <div style={{ background: "white", borderRadius: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", overflow: "hidden" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid #E5E7EB", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h2 style={{ margin: 0, fontSize: 16, color: "#1E3A5F" }}>📋 Tableau des charges — Référence</h2>
+              <h2 style={{ margin: 0, fontSize: 16, color: "#0A2463" }}>📋 Tableau des charges — Référence</h2>
               <span style={{ fontSize: 12, background: "#F3F4F6", color: "#6B7280", padding: "4px 10px", borderRadius: 20, fontWeight: 600 }}>👁️ Lecture seule</span>
             </div>
             <ChargesTable />
@@ -938,7 +938,7 @@ function Comptable() {
           <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <div style={{ background: "white", borderRadius: 16, padding: 28, width: "85vw", maxWidth: 700, maxHeight: "90vh", overflowY: "auto", boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-                <h2 style={{ margin: 0, fontSize: 18, color: "#1E3A5F" }}>{editLigne ? "✏️ Modifier la recette" : "➕ Ajouter une recette"}</h2>
+                <h2 style={{ margin: 0, fontSize: 18, color: "#0A2463" }}>{editLigne ? "✏️ Modifier la recette" : "➕ Ajouter une recette"}</h2>
                 <button onClick={() => setShowModalRapport(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "#9CA3AF" }}>✕</button>
               </div>
               <div style={{ marginBottom: 14, padding: "10px 14px", background: "#F0F9FF", borderRadius: 8, fontSize: 13, color: "#1D4ED8", fontWeight: 600 }}>
@@ -974,7 +974,7 @@ function Comptable() {
                 </div>
               )}
               <div style={{ display: "flex", gap: 12, marginTop: 20 }}>
-                <button onClick={saveLigne} disabled={saving} style={{ flex: 1, padding: "13px", background: saving ? "#9CA3AF" : "#1E3A5F", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
+                <button onClick={saveLigne} disabled={saving} style={{ flex: 1, padding: "13px", background: saving ? "#9CA3AF" : "#0A2463", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
                   {saving ? "⏳..." : editLigne ? "💾 Sauvegarder" : "➕ Ajouter"}
                 </button>
                 <button onClick={() => setShowModalRapport(false)} style={{ padding: "13px 20px", background: "#F3F4F6", color: "#374151", border: "none", borderRadius: 10, fontWeight: 600, cursor: "pointer" }}>Annuler</button>
@@ -988,7 +988,7 @@ function Comptable() {
           <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <div style={{ background: "white", borderRadius: 16, padding: 28, width: 420, boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-                <h2 style={{ margin: 0, fontSize: 18, color: "#1E3A5F" }}>💰 Solde initial — {paysActuel?.label}</h2>
+                <h2 style={{ margin: 0, fontSize: 18, color: "#0A2463" }}>💰 Solde initial — {paysActuel?.label}</h2>
                 <button onClick={() => setShowModalSolde(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "#9CA3AF" }}>✕</button>
               </div>
               <div style={{ background: "#FFF7ED", borderRadius: 10, padding: "12px 16px", marginBottom: 20, fontSize: 13, color: "#92400E" }}>
@@ -1003,7 +1003,7 @@ function Comptable() {
                 <input type="number" value={soldeForm.solde} onChange={e => setSoldeForm({ ...soldeForm, solde: e.target.value })} placeholder="0" style={inputStyle} />
               </div>
               <div style={{ display: "flex", gap: 12 }}>
-                <button onClick={saveSoldeInitial} disabled={saving} style={{ flex: 1, padding: "13px", background: saving ? "#9CA3AF" : "#1E3A5F", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
+                <button onClick={saveSoldeInitial} disabled={saving} style={{ flex: 1, padding: "13px", background: saving ? "#9CA3AF" : "#0A2463", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
                   {saving ? "⏳..." : "💾 Sauvegarder"}
                 </button>
                 <button onClick={() => setShowModalSolde(false)} style={{ padding: "13px 20px", background: "#F3F4F6", color: "#374151", border: "none", borderRadius: 10, fontWeight: 600, cursor: "pointer" }}>Annuler</button>

@@ -350,7 +350,7 @@ function Confirmation() {
 
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#1E3A5F" }}>Confirmation des leads</h1>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#0A2463" }}>Confirmation des leads</h1>
           <div style={{ display: "flex", gap: 8 }}>
             {[
               { id: "dashboard", label: "📊 Dashboard" },
@@ -359,7 +359,7 @@ function Confirmation() {
               { id: "sku",       label: "🏷️ SKU" },
             ].map(t => (
               <button key={t.id} onClick={() => changeTab(t.id)}
-                style={{ padding: "10px 20px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 13, background: tab === t.id ? "#1E3A5F" : "white", color: tab === t.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
+                style={{ padding: "10px 20px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 13, background: tab === t.id ? "#0A2463" : "white", color: tab === t.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
                 {t.label}
               </button>
             ))}
@@ -399,7 +399,7 @@ function Confirmation() {
                 { id: "annee",       label: "Année"       },
               ].map(p => (
                 <button key={p.id} onClick={() => setDashPeriode(p.id)}
-                  style={{ padding: "7px 18px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 13, background: dashPeriode === p.id ? "#1E3A5F" : "white", color: dashPeriode === p.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
+                  style={{ padding: "7px 18px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 13, background: dashPeriode === p.id ? "#0A2463" : "white", color: dashPeriode === p.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
                   {p.label}
                 </button>
               ))}
@@ -409,7 +409,7 @@ function Confirmation() {
             </div>
 
             {/* Bannière */}
-            <div style={{ background: "linear-gradient(135deg, #1E3A5F, #2E6DA4)", borderRadius: 16, padding: "24px 28px", marginBottom: 24, color: "white" }}>
+            <div style={{ background: "linear-gradient(135deg, #0A2463, #2E6DA4)", borderRadius: 16, padding: "24px 28px", marginBottom: 24, color: "white" }}>
               <div style={{ fontSize: 22, fontWeight: 800 }}>Bonjour {currentProfile?.nom?.split(" ")[0] || "Agent"} 👋</div>
               <div style={{ fontSize: 14, opacity: 0.8, marginTop: 4 }}>
                 {new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
@@ -432,7 +432,7 @@ function Confirmation() {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 20 }}>
               {/* Répartition */}
               <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-                <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#1E3A5F" }}>📊 Répartition des statuts</h3>
+                <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#0A2463" }}>📊 Répartition des statuts</h3>
                 {(() => {
                   const data = [
                     { label: "Confirmé",     value: dashConf,    color: "#10B981" },
@@ -461,7 +461,7 @@ function Confirmation() {
                     <div style={{ display: "flex", gap: 20, alignItems: "center" }}>
                       <svg width={size} height={size} style={{ flexShrink: 0 }}>
                         {slices.map((s, i) => <path key={i} d={s.path} fill={s.color} stroke="white" strokeWidth={2} />)}
-                        <text x={cx} y={cy - 8} textAnchor="middle" fontSize={24} fontWeight="800" fill="#1E3A5F">{total}</text>
+                        <text x={cx} y={cy - 8} textAnchor="middle" fontSize={24} fontWeight="800" fill="#0A2463">{total}</text>
                         <text x={cx} y={cy + 12} textAnchor="middle" fontSize={11} fill="#6B7280">leads</text>
                       </svg>
                       <div style={{ flex: 1 }}>
@@ -481,7 +481,7 @@ function Confirmation() {
 
               {/* Performances */}
               <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-                <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#1E3A5F" }}>🎯 Mes performances</h3>
+                <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#0A2463" }}>🎯 Mes performances</h3>
                 <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
                   {[
                     { label: "Taux de confirmation", value: dashPctConf, color: "#10B981", detail: `${dashConf}/${dashTotal}`  },
@@ -505,7 +505,7 @@ function Confirmation() {
 
             {/* Évolution 7 jours — toujours fixe sur 7 jours */}
             <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", marginBottom: 20 }}>
-              <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#1E3A5F" }}>📈 Évolution des 7 derniers jours</h3>
+              <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#0A2463" }}>📈 Évolution des 7 derniers jours</h3>
               {(() => {
                 const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return d; });
                 const data = days.map(d => {
@@ -519,7 +519,7 @@ function Confirmation() {
                     <div style={{ display: "flex", gap: 6, alignItems: "flex-end", height: chartH + 40 }}>
                       {data.map((d, i) => (
                         <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: "#1E3A5F" }}>{d.total > 0 ? d.total : ""}</div>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: "#0A2463" }}>{d.total > 0 ? d.total : ""}</div>
                           <div style={{ width: "100%", display: "flex", gap: 2, alignItems: "flex-end", height: chartH }}>
                             <div style={{ flex: 1, background: "#10B981", borderRadius: "4px 4px 0 0", height: `${(d.conf / maxVal) * chartH}px`, minHeight: d.conf > 0 ? 4 : 0 }} />
                             <div style={{ flex: 1, background: "#EF4444", borderRadius: "4px 4px 0 0", height: `${(d.annule / maxVal) * chartH}px`, minHeight: d.annule > 0 ? 4 : 0 }} />
@@ -544,7 +544,7 @@ function Confirmation() {
 
             {/* Derniers leads — filtrés par période */}
             <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-              <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "#1E3A5F" }}>🕐 Derniers leads traités</h3>
+              <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "#0A2463" }}>🕐 Derniers leads traités</h3>
               {dashLeads.length === 0 ? (
                 <div style={{ textAlign: "center", padding: "24px 0", color: "#9CA3AF", fontSize: 13 }}>Aucun lead sur cette période</div>
               ) : dashLeads.slice(0, 8).map((lead, i) => {
@@ -643,7 +643,7 @@ function Confirmation() {
                               </button>
                             </td>
                             <td style={{ padding: "8px 10px", minWidth: 80 }}>
-                              <div style={{ fontSize: 11, fontWeight: 700, color: "#1E3A5F" }}>{timeAgo(lead.created_at)}</div>
+                              <div style={{ fontSize: 11, fontWeight: 700, color: "#0A2463" }}>{timeAgo(lead.created_at)}</div>
                               <div style={{ fontSize: 10, color: "#6B7280", marginTop: 2 }}>{sourceBoutique}</div>
                             </td>
                             <td style={{ padding: "8px 10px", minWidth: 80 }}>
@@ -659,7 +659,7 @@ function Confirmation() {
                             <td style={{ padding: "8px 10px", fontSize: 11 }}><div style={{ fontWeight: 600 }}>{lead.produit}</div></td>
                             <td style={{ padding: "8px 10px", fontSize: 11, textAlign: "center" }}>{lead.quantite}</td>
                             <td style={{ padding: "8px 10px", fontSize: 11 }}>{lead.prix_unitaire}</td>
-                            <td style={{ padding: "8px 10px", fontSize: 12, fontWeight: 700, color: "#1E3A5F", whiteSpace: "nowrap" }}>{((lead.prix_unitaire || 0) * (lead.quantite || 1)).toLocaleString()}</td>
+                            <td style={{ padding: "8px 10px", fontSize: 12, fontWeight: 700, color: "#0A2463", whiteSpace: "nowrap" }}>{((lead.prix_unitaire || 0) * (lead.quantite || 1)).toLocaleString()}</td>
                             <td style={{ padding: "8px 10px" }}><DrapeauBadge code={lead.marche} /></td>
                             <td style={{ padding: "8px 10px", fontSize: 11 }}>{lead.ville ? initCap(lead.ville) : "—"}</td>
                             <td style={{ padding: "8px 10px" }}><SourceBadge src={lead.source_creation} /></td>
@@ -702,7 +702,7 @@ function Confirmation() {
                                       <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#3B82F6", marginTop: 5, flexShrink: 0 }} />
                                       <div>
                                         <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                                          <span style={{ fontSize: 12, fontWeight: 600, color: "#1E3A5F" }}>{h.action}</span>
+                                          <span style={{ fontSize: 12, fontWeight: 600, color: "#0A2463" }}>{h.action}</span>
                                           {h.ancien_statut && h.nouveau_statut && h.ancien_statut !== h.nouveau_statut && (
                                             <span style={{ fontSize: 11, color: "#6B7280" }}>
                                               <span style={{ background: `${getStatutColor(h.ancien_statut)}20`, color: getStatutColor(h.ancien_statut), padding: "1px 5px", borderRadius: 4 }}>{h.ancien_statut}</span>
@@ -735,7 +735,7 @@ function Confirmation() {
         {tab === "stock" && (
           <div style={{ background: "white", borderRadius: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", overflow: "hidden" }}>
             <div style={{ padding: "14px 20px", borderBottom: "1px solid #E5E7EB", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-              <h2 style={{ margin: 0, fontSize: 16, color: "#1E3A5F" }}>📦 Stock disponible</h2>
+              <h2 style={{ margin: 0, fontSize: 16, color: "#0A2463" }}>📦 Stock disponible</h2>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div>
                   <div style={{ fontSize: 11, color: "#6B7280", fontWeight: 600, marginBottom: 4 }}>MARCHÉ</div>
@@ -796,7 +796,7 @@ function Confirmation() {
         {tab === "sku" && (
           <div style={{ background: "white", borderRadius: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", overflow: "hidden" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid #E5E7EB" }}>
-              <h2 style={{ margin: 0, fontSize: 16, color: "#1E3A5F" }}>🏷️ Catalogue ({produits.length})</h2>
+              <h2 style={{ margin: 0, fontSize: 16, color: "#0A2463" }}>🏷️ Catalogue ({produits.length})</h2>
             </div>
             {produits.length === 0 ? (
               <div style={{ textAlign: "center", padding: "48px 0", color: "#9CA3AF" }}><div style={{ fontSize: 48, marginBottom: 12 }}>🏷️</div><div>Aucun produit</div></div>
@@ -809,7 +809,7 @@ function Confirmation() {
                       <div style={{ fontWeight: 700, fontSize: 14, color: "#111827", marginBottom: 4 }}>{p.nom}</div>
                       <div style={{ fontSize: 12, color: "#6B7280", marginBottom: 8 }}>{p.description}</div>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <div style={{ fontWeight: 800, fontSize: 15, color: "#1E3A5F" }}>{p.prix_unitaire}</div>
+                        <div style={{ fontWeight: 800, fontSize: 15, color: "#0A2463" }}>{p.prix_unitaire}</div>
                         <DrapeauBadge code={p.marche} />
                       </div>
                     </div>
@@ -825,11 +825,11 @@ function Confirmation() {
           <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <div style={{ background: "white", borderRadius: 16, padding: 28, width: "85vw", maxWidth: 860, maxHeight: "90vh", overflowY: "auto", boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-                <h2 style={{ margin: 0, fontSize: 18, color: "#1E3A5F" }}>✏️ Modifier la commande</h2>
+                <h2 style={{ margin: 0, fontSize: 18, color: "#0A2463" }}>✏️ Modifier la commande</h2>
                 <button onClick={() => setShowEditModal(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "#9CA3AF" }}>✕</button>
               </div>
               <div style={{ background: "#F0F9FF", borderRadius: 10, padding: "12px 16px", marginBottom: 20, borderLeft: "4px solid #3B82F6" }}>
-                <div style={{ fontSize: 15, fontWeight: 800, color: "#1E3A5F" }}>{editLead.nom_client}</div>
+                <div style={{ fontSize: 15, fontWeight: 800, color: "#0A2463" }}>{editLead.nom_client}</div>
                 <div style={{ fontSize: 12, color: "#6B7280", marginTop: 4 }}>📞 {editLead.telephone} · {toCode(editLead.marche)} · {editLead.ville}</div>
                 {editLead.tracking_number && <div style={{ fontSize: 11, color: "#6366F1", fontWeight: 700, marginTop: 4 }}>🔖 {editLead.tracking_number}</div>}
                 {editLead.statut_livraison && (
@@ -859,12 +859,12 @@ function Confirmation() {
                 </div>
               </div>
               {editForm.quantite && editForm.prix_unitaire && (
-                <div style={{ marginTop: 12, background: "#EFF6FF", borderRadius: 8, padding: "10px 14px", fontSize: 14, color: "#1E3A5F", fontWeight: 700 }}>
+                <div style={{ marginTop: 12, background: "#EFF6FF", borderRadius: 8, padding: "10px 14px", fontSize: 14, color: "#0A2463", fontWeight: 700 }}>
                   💰 Total : {Number(editForm.quantite) * Number(editForm.prix_unitaire)}
                 </div>
               )}
               <div style={{ marginTop: 20, display: "flex", gap: 12 }}>
-                <button onClick={saveEdit} style={{ flex: 1, padding: "12px", background: "#1E3A5F", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>💾 Sauvegarder</button>
+                <button onClick={saveEdit} style={{ flex: 1, padding: "12px", background: "#0A2463", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>💾 Sauvegarder</button>
                 <button onClick={() => setShowEditModal(false)} style={{ padding: "12px 20px", background: "#F3F4F6", color: "#374151", border: "none", borderRadius: 10, fontWeight: 600, cursor: "pointer" }}>Annuler</button>
               </div>
             </div>
@@ -876,7 +876,7 @@ function Confirmation() {
           <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <div style={{ background: "white", borderRadius: 16, padding: 28, width: "85vw", maxWidth: 860, maxHeight: "90vh", overflowY: "auto", boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-                <h2 style={{ margin: 0, fontSize: 18, color: "#1E3A5F" }}>📞 Préparer l'appel</h2>
+                <h2 style={{ margin: 0, fontSize: 18, color: "#0A2463" }}>📞 Préparer l'appel</h2>
                 <button onClick={() => setShowCallModal(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "#9CA3AF" }}>✕</button>
               </div>
               <div style={{ background: "#EFF6FF", borderRadius: 10, padding: "10px 16px", marginBottom: 16, fontSize: 12, color: "#1D4ED8" }}>
@@ -893,7 +893,7 @@ function Confirmation() {
                 <div>
                   <div style={{ background: "#F0FDF4", borderRadius: 12, padding: 20, marginBottom: 16 }}>
                     <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 4 }}>Client à appeler</div>
-                    <div style={{ fontSize: 20, fontWeight: 800, color: "#1E3A5F" }}>{callLead.telephone}</div>
+                    <div style={{ fontSize: 20, fontWeight: 800, color: "#0A2463" }}>{callLead.telephone}</div>
                     <div style={{ fontSize: 13, color: "#6B7280", marginTop: 4 }}>{callLead.nom_client} · {callLead.ville}</div>
                     <div style={{ marginTop: 8, background: (callLead.nombre_appels||0)>=2?"#FEF2F2":"#F0FDF4", borderRadius: 8, padding: "6px 12px", fontSize: 12, fontWeight: 700, color: (callLead.nombre_appels||0)>=2?"#EF4444":"#10B981" }}>
                       📞 Appels : {callLead.nombre_appels||0}/3
@@ -920,7 +920,7 @@ function Confirmation() {
                     </div>
                   </div>
                   {callEditForm.quantite && callEditForm.prix_unitaire && (
-                    <div style={{ marginTop: 10, background: "#EFF6FF", borderRadius: 8, padding: "8px 12px", fontSize: 13, color: "#1E3A5F", fontWeight: 700 }}>
+                    <div style={{ marginTop: 10, background: "#EFF6FF", borderRadius: 8, padding: "8px 12px", fontSize: 13, color: "#0A2463", fontWeight: 700 }}>
                       💰 {Number(callEditForm.quantite)*Number(callEditForm.prix_unitaire)}
                     </div>
                   )}
@@ -944,7 +944,7 @@ function Confirmation() {
             <div style={{ background: "white", borderRadius: 20, padding: 32, width: "85vw", maxWidth: 860, boxShadow: "0 20px 60px rgba(0,0,0,0.4)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 24 }}>
                 <div style={{ width: 12, height: 12, borderRadius: "50%", background: "#10B981" }} />
-                <span style={{ fontSize: 16, fontWeight: 700, color: "#1E3A5F" }}>Appel en cours</span>
+                <span style={{ fontSize: 16, fontWeight: 700, color: "#0A2463" }}>Appel en cours</span>
                 <span style={{ fontSize: 28, fontWeight: 800, color: "#10B981" }}>{formatTime(callSeconds)}</span>
                 <span style={{
                   background: webrtcStatus === "active" ? "#ECFDF5" : webrtcStatus === "failed" ? "#FEF2F2" : "#FFF7ED",
@@ -963,7 +963,7 @@ function Confirmation() {
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
                 <div>
                   <div style={{ background: "#F0FDF4", borderRadius: 12, padding: 16, marginBottom: 16 }}>
-                    <div style={{ fontSize: 18, fontWeight: 800, color: "#1E3A5F" }}>{callEditForm.nom_client}</div>
+                    <div style={{ fontSize: 18, fontWeight: 800, color: "#0A2463" }}>{callEditForm.nom_client}</div>
                     <div style={{ fontSize: 16, fontWeight: 700, color: "#10B981", marginTop: 4 }}>{callEditForm.telephone}</div>
                     <div style={{ fontSize: 12, color: "#6B7280", marginTop: 4 }}>{callEditForm.ville} · {toCode(callEditForm.marche)}</div>
                   </div>
@@ -973,7 +973,7 @@ function Confirmation() {
                     ))}
                   </div>
                   {callEditForm.quantite && callEditForm.prix_unitaire && (
-                    <div style={{ marginTop: 8, background: "#EFF6FF", borderRadius: 8, padding: "8px 12px", fontSize: 13, color: "#1E3A5F", fontWeight: 700 }}>
+                    <div style={{ marginTop: 8, background: "#EFF6FF", borderRadius: 8, padding: "8px 12px", fontSize: 13, color: "#0A2463", fontWeight: 700 }}>
                       💰 {Number(callEditForm.quantite)*Number(callEditForm.prix_unitaire)}
                     </div>
                   )}
@@ -1025,7 +1025,7 @@ function Confirmation() {
                   </button>
                 )}
                 <button onClick={() => { setShowStockAlert(false); setPendingConfirmAction(null); setStockAlertInfo(null); }}
-                  style={{ padding: "12px", background: "#1E3A5F", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
+                  style={{ padding: "12px", background: "#0A2463", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
                   ← Retour
                 </button>
               </div>

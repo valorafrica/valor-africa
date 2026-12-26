@@ -320,7 +320,7 @@ function Logistique() {
 
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#1E3A5F" }}>Suivi Logistique</h1>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#0A2463" }}>Suivi Logistique</h1>
           <div style={{ display: "flex", gap: 8 }}>
             {[
               { id: "dashboard", label: "📊 Dashboard" },
@@ -328,7 +328,7 @@ function Logistique() {
               { id: "stock",     label: "📦 Stock"     },
               { id: "sku",       label: "🏷️ SKU"       },
             ].map(t => (
-              <button key={t.id} onClick={() => changeTab(t.id)} style={{ padding: "10px 18px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 12, background: tab === t.id ? "#1E3A5F" : "white", color: tab === t.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>{t.label}</button>
+              <button key={t.id} onClick={() => changeTab(t.id)} style={{ padding: "10px 18px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 12, background: tab === t.id ? "#0A2463" : "white", color: tab === t.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>{t.label}</button>
             ))}
           </div>
         </div>
@@ -358,7 +358,7 @@ function Logistique() {
             <div style={{ display: "flex", gap: 8, marginBottom: 20, alignItems: "center", flexWrap: "wrap" }}>
               {[{ id: "aujourd'hui", label: "Aujourd'hui" }, { id: "semaine", label: "7 jours" }, { id: "mois", label: "30 jours" }, { id: "annee", label: "Année" }].map(p => (
                 <button key={p.id} onClick={() => setDashPeriode(p.id)}
-                  style={{ padding: "7px 16px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 12, background: dashPeriode === p.id ? "#1E3A5F" : "white", color: dashPeriode === p.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
+                  style={{ padding: "7px 16px", borderRadius: 8, border: "none", cursor: "pointer", fontWeight: 600, fontSize: 12, background: dashPeriode === p.id ? "#0A2463" : "white", color: dashPeriode === p.id ? "white" : "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
                   {p.label}
                 </button>
               ))}
@@ -382,7 +382,7 @@ function Logistique() {
             </div>
 
             {/* Bannière */}
-            <div style={{ background: "linear-gradient(135deg, #1E3A5F, #2E6DA4)", borderRadius: 16, padding: "24px 28px", marginBottom: 24, color: "white" }}>
+            <div style={{ background: "linear-gradient(135deg, #0A2463, #2E6DA4)", borderRadius: 16, padding: "24px 28px", marginBottom: 24, color: "white" }}>
               <div style={{ fontSize: 22, fontWeight: 800 }}>Bonjour {currentProfile?.nom?.split(" ")[0] || "Agent"} 👋</div>
               <div style={{ fontSize: 14, opacity: 0.8, marginTop: 4 }}>
                 {new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
@@ -402,7 +402,7 @@ function Logistique() {
             {/* Répartition + Performances */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 20 }}>
               <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-                <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#1E3A5F" }}>📊 Répartition des livraisons</h3>
+                <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#0A2463" }}>📊 Répartition des livraisons</h3>
                 {(() => {
                   const data = [
                     { label: "Nouveau",        value: dashLeads.filter(l => !l.statut_livraison || l.statut_livraison === "Nouveau").length, color: "#3B82F6" },
@@ -431,7 +431,7 @@ function Logistique() {
                     <div style={{ display: "flex", gap: 20, alignItems: "center" }}>
                       <svg width={size} height={size} style={{ flexShrink: 0 }}>
                         {slices.map((s, i) => <path key={i} d={s.path} fill={s.color} stroke="white" strokeWidth={2} />)}
-                        <text x={cx} y={cy - 8} textAnchor="middle" fontSize={24} fontWeight="800" fill="#1E3A5F">{total}</text>
+                        <text x={cx} y={cy - 8} textAnchor="middle" fontSize={24} fontWeight="800" fill="#0A2463">{total}</text>
                         <text x={cx} y={cy + 12} textAnchor="middle" fontSize={11} fill="#6B7280">commandes</text>
                       </svg>
                       <div style={{ flex: 1 }}>
@@ -449,7 +449,7 @@ function Logistique() {
                 })()}
               </div>
               <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-                <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#1E3A5F" }}>🎯 Performances</h3>
+                <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#0A2463" }}>🎯 Performances</h3>
                 <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
                   {[
                     { label: "Taux de livraison",    value: pctLiv,    color: "#064E3B", detail: `${dashLivre}/${dashTotal}` },
@@ -473,11 +473,11 @@ function Logistique() {
 
             {/* Évolution 7 jours */}
             <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", marginBottom: 20 }}>
-              <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#1E3A5F" }}>📈 Évolution des 7 derniers jours</h3>
+              <h3 style={{ margin: "0 0 20px", fontSize: 16, color: "#0A2463" }}>📈 Évolution des 7 derniers jours</h3>
               <div style={{ display: "flex", gap: 6, alignItems: "flex-end", height: 180 }}>
                 {evolutionJours.map((j, i) => (
                   <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#1E3A5F" }}>{j.total > 0 ? j.total : ""}</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#0A2463" }}>{j.total > 0 ? j.total : ""}</div>
                     <div style={{ width: "100%", display: "flex", gap: 2, alignItems: "flex-end", height: 140 }}>
                       <div style={{ flex: 1, background: "#064E3B", borderRadius: "4px 4px 0 0", height: `${(j.livres / maxEvol) * 140}px`, minHeight: j.livres > 0 ? 4 : 0 }} />
                       <div style={{ flex: 1, background: "#EF4444", borderRadius: "4px 4px 0 0", height: `${(j.retours / maxEvol) * 140}px`, minHeight: j.retours > 0 ? 4 : 0 }} />
@@ -511,7 +511,7 @@ function Logistique() {
                       <div style={{ display: "flex", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                           <span style={{ background: bg, color: "white", padding: "4px 10px", borderRadius: 8, fontSize: 14, fontWeight: 800 }}>{code}</span>
-                          <span style={{ fontWeight: 700, fontSize: 18, color: "#1E3A5F" }}>{label}</span>
+                          <span style={{ fontWeight: 700, fontSize: 18, color: "#0A2463" }}>{label}</span>
                         </div>
                         <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
                           {[["Total", mLeads.length, "#3B82F6"], ["Livrés", mLiv, "#064E3B"], ["Retours", mRet, "#EF4444"], ["CA", mCA.toLocaleString(), "#10B981"]].map(([k, v, c]) => (
@@ -530,7 +530,7 @@ function Logistique() {
 
             {/* Dernières commandes */}
             <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)" }}>
-              <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "#1E3A5F" }}>🕐 Dernières commandes traitées</h3>
+              <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "#0A2463" }}>🕐 Dernières commandes traitées</h3>
               {dashLeads.slice(0, 8).map((cmd, i) => (
                 <div key={cmd.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderBottom: i < 7 ? "1px solid #F3F4F6" : "none" }}>
                   <div>
@@ -581,7 +581,7 @@ function Logistique() {
                   </div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, flexShrink: 0 }}>
-                  <button onClick={() => setShowNewCmd(true)} style={{ padding: "10px 18px", background: "#1E3A5F", color: "white", border: "none", borderRadius: 8, fontWeight: 600, fontSize: 12, cursor: "pointer", whiteSpace: "nowrap" }}>➕ Commande directe</button>
+                  <button onClick={() => setShowNewCmd(true)} style={{ padding: "10px 18px", background: "#0A2463", color: "white", border: "none", borderRadius: 8, fontWeight: 600, fontSize: 12, cursor: "pointer", whiteSpace: "nowrap" }}>➕ Commande directe</button>
                   <button onClick={exportExcel} style={{ padding: "10px 18px", background: "#064E3B", color: "white", border: "none", borderRadius: 8, fontWeight: 600, fontSize: 12, cursor: "pointer", whiteSpace: "nowrap" }}>⬇️ Exporter livrés (.xlsx)</button>
                 </div>
               </div>
@@ -618,7 +618,7 @@ function Logistique() {
                               </button>
                             </td>
                             <td style={{ padding: "8px 10px", minWidth: 80 }}>
-                              <div style={{ fontSize: 11, fontWeight: 700, color: "#1E3A5F" }}>{timeAgo(cmd.created_at)}</div>
+                              <div style={{ fontSize: 11, fontWeight: 700, color: "#0A2463" }}>{timeAgo(cmd.created_at)}</div>
                               <div style={{ fontSize: 10, color: "#6B7280", marginTop: 2 }}>{cmd.source || cmd.source_creation || "—"}</div>
                             </td>
                             <td style={{ padding: "8px 10px", minWidth: 80 }}><div style={{ fontSize: 11, fontWeight: 700, color: "#374151" }}>{crcNom}</div></td>
@@ -628,7 +628,7 @@ function Logistique() {
                             <td style={{ padding: "8px 10px", fontSize: 11 }}><div style={{ fontWeight: 600 }}>{cmd.produit}</div></td>
                             <td style={{ padding: "8px 10px", fontSize: 11, textAlign: "center" }}>{cmd.quantite}</td>
                             <td style={{ padding: "8px 10px", fontSize: 11 }}>{cmd.prix_unitaire}</td>
-                            <td style={{ padding: "8px 10px", fontSize: 12, fontWeight: 700, color: "#1E3A5F", whiteSpace: "nowrap" }}>
+                            <td style={{ padding: "8px 10px", fontSize: 12, fontWeight: 700, color: "#0A2463", whiteSpace: "nowrap" }}>
                               {prixTotal(cmd).toLocaleString()}
                               {(cmd.remise || 0) > 0 && <div style={{ fontSize: 9, color: "#10B981", fontWeight: 700 }}>-{cmd.remise}%</div>}
                             </td>
@@ -675,7 +675,7 @@ function Logistique() {
                                         <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#3B82F6", marginTop: 5, flexShrink: 0 }} />
                                         <div>
                                           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                                            <span style={{ fontSize: 12, fontWeight: 600, color: "#1E3A5F" }}>{h.action}</span>
+                                            <span style={{ fontSize: 12, fontWeight: 600, color: "#0A2463" }}>{h.action}</span>
                                             {h.ancien_statut && h.nouveau_statut && h.ancien_statut !== h.nouveau_statut && (
                                               <span style={{ fontSize: 11, color: "#6B7280" }}>
                                                 <span style={{ background: `${getStatutColor(h.ancien_statut)}20`, color: getStatutColor(h.ancien_statut), padding: "1px 5px", borderRadius: 4 }}>{h.ancien_statut}</span>
@@ -708,7 +708,7 @@ function Logistique() {
         {tab === "stock" && (
           <div style={{ background: "white", borderRadius: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", overflow: "hidden" }}>
             <div style={{ padding: "14px 20px", borderBottom: "1px solid #E5E7EB", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-              <h2 style={{ margin: 0, fontSize: 16, color: "#1E3A5F" }}>📦 Stock disponible</h2>
+              <h2 style={{ margin: 0, fontSize: 16, color: "#0A2463" }}>📦 Stock disponible</h2>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div>
                   <div style={{ fontSize: 11, color: "#6B7280", fontWeight: 600, marginBottom: 4 }}>MARCHÉ</div>
@@ -759,7 +759,7 @@ function Logistique() {
         {tab === "sku" && (
           <div style={{ background: "white", borderRadius: 16, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", overflow: "hidden" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid #E5E7EB" }}>
-              <h2 style={{ margin: 0, fontSize: 16, color: "#1E3A5F" }}>🏷️ Catalogue produits ({produits.length})</h2>
+              <h2 style={{ margin: 0, fontSize: 16, color: "#0A2463" }}>🏷️ Catalogue produits ({produits.length})</h2>
             </div>
             {produits.length === 0 ? (
               <div style={{ textAlign: "center", padding: "48px 0", color: "#9CA3AF" }}><div style={{ fontSize: 48, marginBottom: 12 }}>🏷️</div><div>Aucun produit</div></div>
@@ -772,7 +772,7 @@ function Logistique() {
                       <div style={{ fontWeight: 700, fontSize: 14, color: "#111827", marginBottom: 4 }}>{p.nom}</div>
                       <div style={{ fontSize: 12, color: "#6B7280", marginBottom: 8 }}>{p.description}</div>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <div style={{ fontWeight: 800, fontSize: 15, color: "#1E3A5F" }}>{p.prix_unitaire ? Number(p.prix_unitaire).toLocaleString() : "—"}</div>
+                        <div style={{ fontWeight: 800, fontSize: 15, color: "#0A2463" }}>{p.prix_unitaire ? Number(p.prix_unitaire).toLocaleString() : "—"}</div>
                         <DrapeauBadge code={p.marche} />
                       </div>
                       <div style={{ marginTop: 8 }}><span style={{ background: p.actif ? "#ECFDF5" : "#F3F4F6", color: p.actif ? "#10B981" : "#6B7280", padding: "3px 8px", borderRadius: 6, fontSize: 11, fontWeight: 600 }}>{p.actif ? "✅ Actif" : "⏸️ Inactif"}</span></div>
@@ -790,7 +790,7 @@ function Logistique() {
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 2000, display: "flex", alignItems: "center", justifyContent: "center" }} onClick={() => setShowNewCmd(false)}>
           <div style={{ background: "white", borderRadius: 16, padding: 28, width: "90vw", maxWidth: 620, boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }} onClick={e => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-              <h2 style={{ margin: 0, fontSize: 16, color: "#1E3A5F", fontWeight: 800 }}>➕ Commande directe</h2>
+              <h2 style={{ margin: 0, fontSize: 16, color: "#0A2463", fontWeight: 800 }}>➕ Commande directe</h2>
               <button onClick={() => setShowNewCmd(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "#9CA3AF" }}>✕</button>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
@@ -804,13 +804,13 @@ function Logistique() {
               </div>
             </div>
             {newCmd.quantite && newCmd.prix_unitaire && (
-              <div style={{ marginTop: 16, background: "#EFF6FF", borderRadius: 10, padding: "12px 16px", fontSize: 14, color: "#1E3A5F", fontWeight: 600 }}>
+              <div style={{ marginTop: 16, background: "#EFF6FF", borderRadius: 10, padding: "12px 16px", fontSize: 14, color: "#0A2463", fontWeight: 600 }}>
                 💰 Total : {Number(newCmd.quantite) * Number(newCmd.prix_unitaire)}
               </div>
             )}
             <div style={{ display: "flex", gap: 10, marginTop: 20 }}>
               <button onClick={() => setShowNewCmd(false)} style={{ flex: 1, padding: "12px", background: "#F3F4F6", color: "#374151", border: "none", borderRadius: 10, fontWeight: 600, cursor: "pointer" }}>Annuler</button>
-              <button onClick={createCommandeDirecte} disabled={loadingNew} style={{ flex: 2, padding: "12px", background: loadingNew ? "#9CA3AF" : "#1E3A5F", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: loadingNew ? "not-allowed" : "pointer" }}>
+              <button onClick={createCommandeDirecte} disabled={loadingNew} style={{ flex: 2, padding: "12px", background: loadingNew ? "#9CA3AF" : "#0A2463", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: loadingNew ? "not-allowed" : "pointer" }}>
                 {loadingNew ? "Création..." : "➕ Créer la commande"}
               </button>
             </div>
@@ -823,11 +823,11 @@ function Logistique() {
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.4)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "flex-end" }} onClick={() => setShowPanel(false)}>
           <div style={{ background: "white", width: 420, height: "100vh", overflowY: "auto", padding: 28, boxShadow: "-4px 0 24px rgba(0,0,0,0.15)" }} onClick={e => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-              <h3 style={{ margin: 0, fontSize: 16, color: "#1E3A5F", fontWeight: 800 }}>✏️ Traiter la commande</h3>
+              <h3 style={{ margin: 0, fontSize: 16, color: "#0A2463", fontWeight: 800 }}>✏️ Traiter la commande</h3>
               <button onClick={() => setShowPanel(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "#9CA3AF" }}>✕</button>
             </div>
             <div style={{ background: "#F0F9FF", borderRadius: 12, padding: 16, marginBottom: 16, borderLeft: "4px solid #3B82F6" }}>
-              <div style={{ fontSize: 16, fontWeight: 800, color: "#1E3A5F" }}>{selected.nom_client}</div>
+              <div style={{ fontSize: 16, fontWeight: 800, color: "#0A2463" }}>{selected.nom_client}</div>
               <a href={`tel:${selected.telephone}`} style={{ fontSize: 14, color: "#3B82F6", fontWeight: 600, textDecoration: "none", display: "block", marginTop: 4 }}>📞 {selected.telephone}</a>
               <div style={{ marginTop: 10, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                 {[["Marché",toCode(selected.marche)],["Ville",selected.ville||"—"],["Produit",selected.produit],["Prix unit.",selected.prix_unitaire],["Statut",selected.statut_confirmation||selected.statut],["Livreur",selected.livreur||"—"]].map(([k,v]) => (
@@ -836,19 +836,19 @@ function Logistique() {
               </div>
             </div>
             <div style={{ background: "#F0F4F8", borderRadius: 12, padding: 16, marginBottom: 16 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "#1E3A5F", marginBottom: 12 }}>✏️ Modifier</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: "#0A2463", marginBottom: 12 }}>✏️ Modifier</div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 10 }}>
                 <div><label style={labelStyle}>Quantité</label><input type="number" value={quantiteEdit} onChange={e => setQuantiteEdit(e.target.value)} style={fieldStyle} /></div>
                 <div><label style={labelStyle}>Remise %</label><input type="number" min="0" max="100" value={remise} onChange={e => setRemise(e.target.value)} style={fieldStyle} /></div>
               </div>
-              <div style={{ background: "#EFF6FF", borderRadius: 8, padding: "10px 12px", fontSize: 13, color: "#1E3A5F", fontWeight: 700, marginBottom: 10 }}>
+              <div style={{ background: "#EFF6FF", borderRadius: 8, padding: "10px 12px", fontSize: 13, color: "#0A2463", fontWeight: 700, marginBottom: 10 }}>
                 💰 Total : {Math.round((selected.prix_unitaire||0)*(Number(quantiteEdit)||1)*(1-(Number(remise)||0)/100))}
                 {Number(remise)>0 && <span style={{ color:"#10B981", marginLeft:8, fontSize:12 }}>(-{remise}%)</span>}
               </div>
               <div><label style={labelStyle}>Commentaire livraison</label>
                 <input value={notesCrl} onChange={e => setNotesCrl(e.target.value)} placeholder="Ex: Rappel 17h30..." style={fieldStyle} />
               </div>
-              <button onClick={updateCommande} style={{ width:"100%", marginTop:10, padding:"10px", background:"#1E3A5F", color:"white", border:"none", borderRadius:8, fontWeight:700, fontSize:13, cursor:"pointer" }}>💾 Enregistrer</button>
+              <button onClick={updateCommande} style={{ width:"100%", marginTop:10, padding:"10px", background:"#0A2463", color:"white", border:"none", borderRadius:8, fontWeight:700, fontSize:13, cursor:"pointer" }}>💾 Enregistrer</button>
             </div>
             <div style={{ marginBottom: 16 }}>
               <label style={labelStyle}>Nom du livreur</label>
@@ -873,7 +873,7 @@ function Logistique() {
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 2000, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <div style={{ background: "white", borderRadius: 16, padding: 28, width: "85vw", maxWidth: 860, maxHeight: "90vh", overflowY: "auto", boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-              <h2 style={{ margin: 0, fontSize: 18, color: "#1E3A5F" }}>📞 Préparer l'appel</h2>
+              <h2 style={{ margin: 0, fontSize: 18, color: "#0A2463" }}>📞 Préparer l'appel</h2>
               <button onClick={() => setShowCallModal(false)} style={{ background: "none", border: "none", fontSize: 20, cursor: "pointer", color: "#9CA3AF" }}>✕</button>
             </div>
             <div style={{ background: "#EFF6FF", borderRadius: 10, padding: "10px 16px", marginBottom: 16, fontSize: 12, color: "#1D4ED8" }}>
@@ -895,7 +895,7 @@ function Logistique() {
               <div>
                 <div style={{ background: "#F0FDF4", borderRadius: 12, padding: 20, marginBottom: 16 }}>
                   <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 4 }}>Client à appeler</div>
-                  <div style={{ fontSize: 20, fontWeight: 800, color: "#1E3A5F" }}>{callLead.telephone}</div>
+                  <div style={{ fontSize: 20, fontWeight: 800, color: "#0A2463" }}>{callLead.telephone}</div>
                   <div style={{ fontSize: 13, color: "#6B7280", marginTop: 4 }}>{callLead.nom_client} · {callLead.ville}</div>
                 </div>
                 <div style={{ background: "#F9FAFB", borderRadius: 10, padding: 14 }}>
@@ -937,14 +937,14 @@ function Logistique() {
           <div style={{ background: "white", borderRadius: 20, padding: 32, width: "85vw", maxWidth: 860, boxShadow: "0 20px 60px rgba(0,0,0,0.4)" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 24 }}>
               <div style={{ width: 12, height: 12, borderRadius: "50%", background: "#10B981" }} />
-              <span style={{ fontSize: 16, fontWeight: 700, color: "#1E3A5F" }}>Appel en cours</span>
+              <span style={{ fontSize: 16, fontWeight: 700, color: "#0A2463" }}>Appel en cours</span>
               <span style={{ fontSize: 28, fontWeight: 800, color: "#10B981" }}>{formatTime(callSeconds)}</span>
               {callSeconds >= 150 && <span style={{ background: "#FEF2F2", color: "#EF4444", padding: "4px 10px", borderRadius: 8, fontSize: 12, fontWeight: 700 }}>⚠️ 3min approche</span>}
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
               <div>
                 <div style={{ background: "#F0FDF4", borderRadius: 12, padding: 16, marginBottom: 16 }}>
-                  <div style={{ fontSize: 18, fontWeight: 800, color: "#1E3A5F" }}>{callEditForm.nom_client}</div>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: "#0A2463" }}>{callEditForm.nom_client}</div>
                   <div style={{ fontSize: 16, fontWeight: 700, color: "#10B981", marginTop: 4 }}>{callEditForm.telephone}</div>
                   <div style={{ fontSize: 12, color: "#6B7280", marginTop: 4 }}>{callEditForm.ville} · {toCode(callEditForm.marche)}</div>
                 </div>

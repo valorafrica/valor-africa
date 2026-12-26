@@ -46,7 +46,7 @@ function Livreur() {
 
       <div style={{ marginLeft: 240, flex: 1, padding: 32 }}>
         <div style={{ marginBottom: 24 }}>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#1E3A5F" }}>Mes Livraisons</h1>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#0A2463" }}>Mes Livraisons</h1>
           <p style={{ margin: "4px 0 0", color: "#6B7280", fontSize: 14 }}>Commandes assignées</p>
         </div>
 
@@ -83,7 +83,7 @@ function Livreur() {
                 <button key={f} onClick={() => setFilter(f)} style={{
                   padding: "6px 14px", borderRadius: 20, border: "none", cursor: "pointer",
                   fontSize: 12, fontWeight: 600,
-                  background: filter === f ? "#1E3A5F" : "#F3F4F6",
+                  background: filter === f ? "#0A2463" : "#F3F4F6",
                   color: filter === f ? "white" : "#374151"
                 }}>{f} ({commandes.filter(l => f === "Tous" ? true : l.statut === f).length})</button>
               ))}
@@ -126,7 +126,7 @@ function Livreur() {
 
           {selected ? (
             <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", position: "sticky", top: 20, height: "fit-content" }}>
-              <h3 style={{ margin: "0 0 16px", color: "#1E3A5F" }}>Commande #{selected.id}</h3>
+              <h3 style={{ margin: "0 0 16px", color: "#0A2463" }}>Commande #{selected.id}</h3>
 
               <div style={{ background: "#F9FAFB", borderRadius: 12, padding: 16, marginBottom: 16 }}>
                 <div style={{ fontSize: 16, fontWeight: 800, marginBottom: 8 }}>{selected.nom_client}</div>
@@ -146,7 +146,7 @@ function Livreur() {
                 </div>
                 <a href={`tel:${selected.telephone}`} style={{
                   display: "block", textAlign: "center",
-                  padding: "10px", background: "#1E3A5F", color: "white",
+                  padding: "10px", background: "#0A2463", color: "white",
                   borderRadius: 8, textDecoration: "none", fontWeight: 600, fontSize: 14
                 }}>
                   📞 Appeler le client
@@ -201,7 +201,7 @@ function Livreur() {
         </div>
 
         <div style={{ background: "white", borderRadius: 16, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", marginTop: 20 }}>
-          <h3 style={{ margin: "0 0 16px", color: "#1E3A5F" }}>📋 Guide des statuts</h3>
+          <h3 style={{ margin: "0 0 16px", color: "#0A2463" }}>📋 Guide des statuts</h3>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
             {[
               { statut: "🚗 En route", quand: "Tu pars vers le client", bg: "#F5F3FF", color: "#8B5CF6" },

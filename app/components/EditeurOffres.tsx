@@ -33,7 +33,7 @@ export default function EditeurOffres({ markets, unitLabel, offers, onUnitLabel,
 
   return (
     <div style={{ background: "#F9FAFB", border: "1px solid #E5E7EB", borderRadius: 12, padding: 14 }}>
-      <div style={{ fontSize: 13, fontWeight: 700, color: "#1E3A5F", marginBottom: 8 }}>📦 Vente par pack</div>
+      <div style={{ fontSize: 13, fontWeight: 700, color: "#0A2463", marginBottom: 8 }}>📦 Vente par pack</div>
 
       <label style={{ fontSize: 12, fontWeight: 600, color: "#374151", display: "block", marginBottom: 4 }}>
         Nom de l'unité vendue (ce que voit le client)

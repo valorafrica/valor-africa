@@ -107,7 +107,7 @@ export default function TopBar({ recherche = "", onRecherche, showRecherche = tr
           {currentProfile?.nom?.charAt(0)?.toUpperCase() || "?"}
         </div>
         <div>
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#1E3A5F", lineHeight: 1.2 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "#0A2463", lineHeight: 1.2 }}>
             {currentProfile?.nom || currentUser?.email?.split("@")[0] || "—"}
           </div>
           <div style={{ display: "flex", gap: 6, alignItems: "center", marginTop: 2 }}>
@@ -148,7 +148,7 @@ export default function TopBar({ recherche = "", onRecherche, showRecherche = tr
       <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 6, background: "#F9FAFB", border: "1px solid #E5E7EB", borderRadius: 20, padding: "5px 14px" }}>
           <span style={{ fontSize: 11, color: "#6B7280" }}>⏱ Session</span>
-          <span style={{ fontSize: 13, fontWeight: 800, color: "#1E3A5F" }}>{formatSession(sessionSeconds)}</span>
+          <span style={{ fontSize: 13, fontWeight: 800, color: "#0A2463" }}>{formatSession(sessionSeconds)}</span>
         </div>
         {callActive && (
           <div style={{ display: "flex", alignItems: "center", gap: 8, background: "#ECFDF5", border: "1px solid #10B981", borderRadius: 20, padding: "5px 14px" }}>
@@ -172,7 +172,7 @@ export default function TopBar({ recherche = "", onRecherche, showRecherche = tr
           </button>
           {showNotifs && (
             <div style={{ position: "absolute", top: 42, right: 0, width: 280, background: "white", borderRadius: 12, boxShadow: "0 8px 32px rgba(0,0,0,0.15)", border: "1px solid #E5E7EB", zIndex: 200 }}>
-              <div style={{ padding: "12px 16px", borderBottom: "1px solid #E5E7EB", fontWeight: 700, fontSize: 13, color: "#1E3A5F" }}>🔔 Notifications</div>
+              <div style={{ padding: "12px 16px", borderBottom: "1px solid #E5E7EB", fontWeight: 700, fontSize: 13, color: "#0A2463" }}>🔔 Notifications</div>
               <div style={{ padding: "28px 16px", textAlign: "center", color: "#9CA3AF", fontSize: 13 }}>
                 <div style={{ fontSize: 28, marginBottom: 8 }}>✅</div>Aucune notification
               </div>
@@ -192,7 +192,7 @@ export default function TopBar({ recherche = "", onRecherche, showRecherche = tr
           {showProfil && (
             <div style={{ position: "absolute", top: 42, right: 0, width: 220, background: "white", borderRadius: 12, boxShadow: "0 8px 32px rgba(0,0,0,0.15)", border: "1px solid #E5E7EB", zIndex: 200 }}>
               <div style={{ padding: 14, borderBottom: "1px solid #E5E7EB" }}>
-                <div style={{ fontWeight: 700, fontSize: 13, color: "#1E3A5F" }}>{currentProfile?.nom || "—"}</div>
+                <div style={{ fontWeight: 700, fontSize: 13, color: "#0A2463" }}>{currentProfile?.nom || "—"}</div>
                 <div style={{ fontSize: 11, color: "#6B7280", marginTop: 2 }}>{currentUser?.email || "—"}</div>
                 <div style={{ marginTop: 8, display: "flex", gap: 6, flexWrap: "wrap" }}>
                   <span style={{ background: roleCfg.bg, color: roleCfg.color, padding: "2px 8px", borderRadius: 6, fontSize: 10, fontWeight: 700 }}>

@@ -73,7 +73,7 @@ const etiquette: React.CSSProperties = {
   display: "block",
   fontSize: 13,
   fontWeight: 600,
-  color: "#1E3A5F",
+  color: "#0A2463",
   marginBottom: 6,
 };
 const lienBleu: React.CSSProperties = {
@@ -260,7 +260,7 @@ function BoutiquesPage() {
     marginTop: 18,
     width: "100%",
     padding: "12px",
-    background: actif ? "#9CA3AF" : "#1E3A5F",
+    background: actif ? "#9CA3AF" : "#0A2463",
     color: "white",
     border: "none",
     borderRadius: 8,
@@ -273,7 +273,7 @@ function BoutiquesPage() {
     <div style={{ minHeight: "100vh", background: "#F0F4F8" }}>
       <Sidebar role="manager" />
       <div style={{ marginLeft: 240, padding: 32, maxWidth: 1100 }}>
-        <h1 style={{ fontSize: 24, color: "#1E3A5F", marginBottom: 4 }}>🛍️ Boutiques</h1>
+        <h1 style={{ fontSize: 24, color: "#0A2463", marginBottom: 4 }}>🛍️ Boutiques</h1>
         <p style={{ color: "#6B7280", marginBottom: 24 }}>
           Module réservé au Manager : boutiques, domaines, marchés, produits.
         </p>
@@ -282,7 +282,7 @@ function BoutiquesPage() {
           {COMPTEURS.map((c) => (
             <div key={c.table} style={carte}>
               <div style={{ fontSize: 24 }}>{c.icon}</div>
-              <div style={{ fontSize: 28, fontWeight: 700, color: "#1E3A5F" }}>
+              <div style={{ fontSize: 28, fontWeight: 700, color: "#0A2463" }}>
                 {counts[c.table] === undefined ? "…" : counts[c.table] ?? "—"}
               </div>
               <div style={{ fontSize: 13, color: "#6B7280" }}>{c.label}</div>
@@ -293,14 +293,14 @@ function BoutiquesPage() {
         {/* ===== BOUTIQUES ===== */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 24, marginBottom: 24 }}>
           <div style={carte}>
-            <h2 style={{ fontSize: 18, color: "#1E3A5F", marginTop: 0 }}>🛍️ Boutiques</h2>
+            <h2 style={{ fontSize: 18, color: "#0A2463", marginTop: 0 }}>🛍️ Boutiques</h2>
             {chargement && <p style={{ color: "#6B7280" }}>Chargement...</p>}
             {!chargement && shops.length === 0 && (
               <p style={{ color: "#6B7280" }}>Aucune boutique pour l&apos;instant. Crée la première avec le formulaire.</p>
             )}
             {shops.map((s) => (
               <div key={s.id} style={{ borderTop: "1px solid #E5E7EB", padding: "12px 0" }}>
-                <div style={{ fontWeight: 700, color: "#1E3A5F" }}>
+                <div style={{ fontWeight: 700, color: "#0A2463" }}>
                   {s.name}{" "}
                   <span
                     style={{
@@ -334,7 +334,7 @@ function BoutiquesPage() {
           </div>
 
           <div style={carte}>
-            <h2 style={{ fontSize: 18, color: "#1E3A5F", marginTop: 0 }}>➕ Nouvelle boutique</h2>
+            <h2 style={{ fontSize: 18, color: "#0A2463", marginTop: 0 }}>➕ Nouvelle boutique</h2>
 
             <label style={etiquette}>Nom de la boutique</label>
             <input
@@ -412,14 +412,14 @@ function BoutiquesPage() {
         {/* ===== MARCHÉS ===== */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 24 }}>
           <div style={carte}>
-            <h2 style={{ fontSize: 18, color: "#1E3A5F", marginTop: 0 }}>🗺️ Marchés</h2>
+            <h2 style={{ fontSize: 18, color: "#0A2463", marginTop: 0 }}>🗺️ Marchés</h2>
             {chargement && <p style={{ color: "#6B7280" }}>Chargement...</p>}
             {!chargement && markets.length === 0 && (
               <p style={{ color: "#6B7280" }}>Aucun marché pour l&apos;instant. Crée le premier avec le formulaire.</p>
             )}
             {markets.map((m) => (
               <div key={m.id} style={{ borderTop: "1px solid #E5E7EB", padding: "12px 0" }}>
-                <div style={{ fontWeight: 700, color: "#1E3A5F" }}>
+                <div style={{ fontWeight: 700, color: "#0A2463" }}>
                   {m.name} <span style={{ color: "#F59E0B" }}>· {m.currency_code}</span>
                 </div>
                 <div style={{ fontSize: 12, color: "#6B7280", margin: "2px 0 6px" }}>code : {m.code}</div>
@@ -431,7 +431,7 @@ function BoutiquesPage() {
           </div>
 
           <div style={carte}>
-            <h2 style={{ fontSize: 18, color: "#1E3A5F", marginTop: 0 }}>➕ Nouveau marché</h2>
+            <h2 style={{ fontSize: 18, color: "#0A2463", marginTop: 0 }}>➕ Nouveau marché</h2>
 
             <label style={etiquette}>Nom du marché</label>
             <input

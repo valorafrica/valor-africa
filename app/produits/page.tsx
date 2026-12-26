@@ -147,7 +147,7 @@ function Produits() {
     <div style={{ display: "flex", minHeight: "100vh", background: "#F0F4F8" }}>
       <Sidebar role="manager" />
       <div style={{ marginLeft: 240, flex: 1, padding: 32 }}>
-        <h1 style={{ margin: "0 0 4px", fontSize: 24, fontWeight: 800, color: "#1E3A5F" }}>Produits des boutiques</h1>
+        <h1 style={{ margin: "0 0 4px", fontSize: 24, fontWeight: 800, color: "#0A2463" }}>Produits des boutiques</h1>
         <p style={{ margin: "0 0 24px", color: "#6B7280", fontSize: 14 }}>
           Ces produits alimentent le site client : accueil avec les photos, et une landing page par produit.
         </p>
@@ -158,7 +158,7 @@ function Produits() {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, alignItems: "start" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
             <div style={carte}>
-              <h2 style={{ margin: "0 0 16px", fontSize: 16, color: "#1E3A5F" }}>🛍️ Produits ({products.length})</h2>
+              <h2 style={{ margin: "0 0 16px", fontSize: 16, color: "#0A2463" }}>🛍️ Produits ({products.length})</h2>
               {products.length === 0 && <div style={{ color: "#9CA3AF", padding: "24px 0" }}>Aucun produit pour l'instant.</div>}
               {products.map(p => {
                 const marchesProduit = shops.find(s => s.id === p.shop_id)?.markets || [];
@@ -170,7 +170,7 @@ function Produits() {
                         {p.photo ? <img src={urlDe(p.photo)} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span style={{ fontSize: 28 }}>📦</span>}
                       </div>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 700, fontSize: 14, color: "#1E3A5F" }}>{p.name}</div>
+                        <div style={{ fontWeight: 700, fontSize: 14, color: "#0A2463" }}>{p.name}</div>
                         <div style={{ fontSize: 11, color: "#6B7280" }}>{p.shop_name} · {p.sku} · {p.status}</div>
                         <div style={{ fontSize: 12, color: "#374151", marginTop: 4 }}>
                           {p.prices.length === 0 ? "Aucun prix" : p.prices.map((x: any) => `${x.market} : ${x.price} ${x.currency}`).join(" · ")}
@@ -200,7 +200,7 @@ function Produits() {
                       <div style={{ marginTop: 12 }}>
                         <ZoneMedias value={mediaListe} onChange={setMediaListe} />
                         <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-                          <button onClick={() => enregistrerMedias(p)} style={{ padding: "9px 18px", background: "#1E3A5F", color: "white", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
+                          <button onClick={() => enregistrerMedias(p)} style={{ padding: "9px 18px", background: "#0A2463", color: "white", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
                             💾 Enregistrer
                           </button>
                           <button onClick={() => setMediaKey(null)} style={{ padding: "9px 18px", background: "#F3F4F6", color: "#374151", border: "none", borderRadius: 8, fontWeight: 600, fontSize: 13, cursor: "pointer" }}>
@@ -214,7 +214,7 @@ function Produits() {
                       <div style={{ marginTop: 12 }}>
                         <EditeurOffres markets={marchesProduit} unitLabel={editLabel} offers={editOffers} onUnitLabel={setEditLabel} onOffers={setEditOffers} />
                         <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-                          <button onClick={() => enregistrerEdition(p)} style={{ padding: "9px 18px", background: "#1E3A5F", color: "white", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
+                          <button onClick={() => enregistrerEdition(p)} style={{ padding: "9px 18px", background: "#0A2463", color: "white", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
                             💾 Enregistrer
                           </button>
                           <button onClick={() => setEditKey(null)} style={{ padding: "9px 18px", background: "#F3F4F6", color: "#374151", border: "none", borderRadius: 8, fontWeight: 600, fontSize: 13, cursor: "pointer" }}>
@@ -229,7 +229,7 @@ function Produits() {
             </div>
 
             <div style={carte}>
-              <h2 style={{ margin: "0 0 6px", fontSize: 16, color: "#1E3A5F" }}>🖼️ Images de la boutique</h2>
+              <h2 style={{ margin: "0 0 6px", fontSize: 16, color: "#0A2463" }}>🖼️ Images de la boutique</h2>
               <p style={{ margin: "0 0 14px", fontSize: 12, color: "#6B7280" }}>
                 Survole une zone, puis Cmd + V pour coller l'image copiée.
               </p>
@@ -251,7 +251,7 @@ function Produits() {
           </div>
 
           <div style={carte}>
-            <h2 style={{ margin: "0 0 16px", fontSize: 16, color: "#1E3A5F" }}>➕ Nouveau produit</h2>
+            <h2 style={{ margin: "0 0 16px", fontSize: 16, color: "#0A2463" }}>➕ Nouveau produit</h2>
 
             <label style={label}>Boutique</label>
             <select value={shopId} onChange={e => { setShopId(e.target.value); setPrices({}); setOffers([]); }} style={{ ...field, marginBottom: 14 }}>
@@ -289,7 +289,7 @@ function Produits() {
               <option value="active">Actif</option>
             </select>
 
-            <button onClick={creer} disabled={loading} style={{ width: "100%", padding: 13, background: loading ? "#9CA3AF" : "#1E3A5F", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: loading ? "not-allowed" : "pointer" }}>
+            <button onClick={creer} disabled={loading} style={{ width: "100%", padding: 13, background: loading ? "#9CA3AF" : "#0A2463", color: "white", border: "none", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: loading ? "not-allowed" : "pointer" }}>
               {loading ? "Création..." : "Créer le produit"}
             </button>
           </div>

@@ -84,7 +84,7 @@ export default function Equipe() {
 
   const getRoleColor = (role: string) => {
     const colors: any = {
-      "manager": "#1E3A5F",
+      "manager": "#0A2463",
       "media_buyer": "#6366F1",
       "crc": "#F59E0B",
       "crl": "#10B981",
@@ -104,7 +104,7 @@ export default function Equipe() {
       <div style={{ marginLeft: 240, flex: 1, padding: 32 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 32 }}>
           <div>
-            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#1E3A5F" }}>Gestion Équipe</h1>
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#0A2463" }}>Gestion Équipe</h1>
             <p style={{ margin: "4px 0 0", color: "#6B7280", fontSize: 14 }}>Gérer les membres et leurs accès</p>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
@@ -115,7 +115,7 @@ export default function Equipe() {
               <button key={t.id} onClick={() => setTab(t.id)} style={{
                 padding: "10px 20px", borderRadius: 8, border: "none", cursor: "pointer",
                 fontWeight: 600, fontSize: 13,
-                background: tab === t.id ? "#1E3A5F" : "white",
+                background: tab === t.id ? "#0A2463" : "white",
                 color: tab === t.id ? "white" : "#374151",
                 boxShadow: "0 1px 3px rgba(0,0,0,0.1)"
               }}>{t.label}</button>
@@ -179,7 +179,7 @@ export default function Equipe() {
 
         {tab === "ajouter" && (
           <div style={{ background: "white", borderRadius: 16, padding: 28, boxShadow: "0 1px 4px rgba(0,0,0,0.08)", maxWidth: 600 }}>
-            <h2 style={{ margin: "0 0 24px", fontSize: 16, color: "#1E3A5F" }}>➕ Ajouter un membre</h2>
+            <h2 style={{ margin: "0 0 24px", fontSize: 16, color: "#0A2463" }}>➕ Ajouter un membre</h2>
             {success && (
               <div style={{ background: "#ECFDF5", border: "1px solid #10B981", borderRadius: 8, padding: "12px 16px", marginBottom: 20, color: "#10B981", fontWeight: 600 }}>
                 {success}
@@ -222,7 +222,7 @@ export default function Equipe() {
             </div>
             <button onClick={handleAddMembre} disabled={loading} style={{
               marginTop: 24, padding: "12px 32px",
-              background: loading ? "#9CA3AF" : "#1E3A5F",
+              background: loading ? "#9CA3AF" : "#0A2463",
               color: "white", border: "none", borderRadius: 10,
               fontWeight: 700, fontSize: 14, cursor: loading ? "not-allowed" : "pointer"
             }}>
