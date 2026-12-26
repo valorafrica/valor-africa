@@ -9,7 +9,7 @@ const rolePages: any = {
   livreur: ["/livreur"],
   stock: ["/stock"],
   comptable: ["/comptable"],
-  manager: ["/dashboard", "/media-buyer", "/confirmation", "/logistique", "/livreur", "/stock", "/comptable", "/equipe"],
+    manager: ["/dashboard", "/media-buyer", "/confirmation", "/logistique", "/livreur", "/stock", "/comptable", "/equipe", "/contrats"],
 };
 
 export default function withAuth(Component: any, allowedRole: string) {

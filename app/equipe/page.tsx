@@ -3,6 +3,19 @@ import { useState, useEffect } from "react";
 import { supabase } from "../../lib/supabase";
 import Sidebar from "../components/Sidebar";
 
+const MARCHES = [
+  { code: "DZ", label: "🇩🇿 Algérie" },
+  { code: "MA", label: "🇲🇦 Maroc" },
+  { code: "TN", label: "🇹🇳 Tunisie" },
+  { code: "CI", label: "🇨🇮 Côte d'Ivoire" },
+  { code: "MG", label: "🇲🇬 Madagascar" },
+  { code: "NG", label: "🇳🇬 Nigeria" },
+  { code: "CD", label: "🇨🇩 RDC" },
+  { code: "CG", label: "🇨🇬 Congo-Brazzaville" },
+  { code: "ML", label: "🇲🇱 Mali" },
+  { code: "global", label: "🌍 Global" },
+];
+
 export default function Equipe() {
   const [membres, setMembres] = useState<any[]>([]);
   const [tab, setTab] = useState("liste");
@@ -24,28 +37,34 @@ export default function Equipe() {
       return;
     }
     setLoading(true);
-    const { data, error } = await supabase.auth.admin.createUser({
-      email: form.email,
-      password: password,
-      email_confirm: true,
-    });
-    if (error) {
-      alert("Erreur création compte: " + error.message);
-      setLoading(false);
-      return;
-    }
-    const { error: profileError } = await supabase.from("Profiles").insert([{
-      email: form.email,
-      nom: form.nom,
-      role: form.role,
-      marche: form.marche,
-    }]);
-    if (!profileError) {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        alert("Session expirée. Reconnecte-toi.");
+        setLoading(false);
+        return;
+      }
+      const res = await fetch("/api/manager/equipe", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ ...form, password }),
+      });
+      const result = await res.json();
+      if (!res.ok) {
+        alert("Erreur : " + (result.error || "inconnue"));
+        setLoading(false);
+        return;
+      }
       setSuccess("✅ Membre ajouté avec succès !");
       setForm({ email: "", nom: "", role: "crc", marche: "DZ" });
       setPassword("");
       fetchMembres();
       setTimeout(() => setSuccess(""), 3000);
+    } catch (e: any) {
+      alert("Erreur : " + e.message);
     }
     setLoading(false);
   };
@@ -76,9 +95,12 @@ export default function Equipe() {
     return colors[role] || "#6B7280";
   };
 
+  const fieldStyle: any = { width: "100%", padding: "11px 14px", border: "1.5px solid #E5E7EB", borderRadius: 8, fontSize: 14, outline: "none", boxSizing: "border-box" };
+  const labelStyle: any = { fontSize: 13, fontWeight: 600, color: "#374151", display: "block", marginBottom: 6 };
+
   return (
     <div style={{ display: "flex", minHeight: "100vh", background: "#F0F4F8" }}>
-      <Sidebar role="👑 Manager" />
+      <Sidebar role="manager" />
       <div style={{ marginLeft: 240, flex: 1, padding: 32 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 32 }}>
           <div>
@@ -101,7 +123,6 @@ export default function Equipe() {
           </div>
         </div>
 
-        {/* Stats par rôle */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16, marginBottom: 24 }}>
           {[
             { label: "Media Buyers", role: "media_buyer", color: "#6366F1" },
@@ -166,27 +187,23 @@ export default function Equipe() {
             )}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
               <div>
-                <label style={{ fontSize: 13, fontWeight: 600, color: "#374151", display: "block", marginBottom: 6 }}>Nom complet</label>
+                <label style={labelStyle}>Nom complet</label>
                 <input value={form.nom} onChange={(e) => setForm({ ...form, nom: e.target.value })}
-                  placeholder="Ex: Sara Benali"
-                  style={{ width: "100%", padding: "11px 14px", border: "1.5px solid #E5E7EB", borderRadius: 8, fontSize: 14, outline: "none", boxSizing: "border-box" }} />
+                  placeholder="Ex: CRC Côte d'Ivoire" style={fieldStyle} />
               </div>
               <div>
-                <label style={{ fontSize: 13, fontWeight: 600, color: "#374151", display: "block", marginBottom: 6 }}>Email</label>
+                <label style={labelStyle}>Email</label>
                 <input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="sara@valorafrica.com" type="email"
-                  style={{ width: "100%", padding: "11px 14px", border: "1.5px solid #E5E7EB", borderRadius: 8, fontSize: 14, outline: "none", boxSizing: "border-box" }} />
+                  placeholder="crc.ci@valorafrica.com" type="email" style={fieldStyle} />
               </div>
               <div>
-                <label style={{ fontSize: 13, fontWeight: 600, color: "#374151", display: "block", marginBottom: 6 }}>Mot de passe</label>
+                <label style={labelStyle}>Mot de passe</label>
                 <input value={password} onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Min. 8 caractères" type="password"
-                  style={{ width: "100%", padding: "11px 14px", border: "1.5px solid #E5E7EB", borderRadius: 8, fontSize: 14, outline: "none", boxSizing: "border-box" }} />
+                  placeholder="Min. 8 caractères" type="password" style={fieldStyle} />
               </div>
               <div>
-                <label style={{ fontSize: 13, fontWeight: 600, color: "#374151", display: "block", marginBottom: 6 }}>Rôle</label>
-                <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}
-                  style={{ width: "100%", padding: "11px 14px", border: "1.5px solid #E5E7EB", borderRadius: 8, fontSize: 14, outline: "none", boxSizing: "border-box" }}>
+                <label style={labelStyle}>Rôle</label>
+                <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} style={fieldStyle}>
                   <option value="media_buyer">📊 Media Buyer</option>
                   <option value="crc">📞 Agent Confirmation</option>
                   <option value="crl">🚚 Agent Logistique</option>
@@ -197,13 +214,9 @@ export default function Equipe() {
                 </select>
               </div>
               <div>
-                <label style={{ fontSize: 13, fontWeight: 600, color: "#374151", display: "block", marginBottom: 6 }}>Marché</label>
-                <select value={form.marche} onChange={(e) => setForm({ ...form, marche: e.target.value })}
-                  style={{ width: "100%", padding: "11px 14px", border: "1.5px solid #E5E7EB", borderRadius: 8, fontSize: 14, outline: "none", boxSizing: "border-box" }}>
-                  <option value="DZ">🇩🇿 Algérie</option>
-                  <option value="MA">🇲🇦 Maroc</option>
-                  <option value="TN">🇹🇳 Tunisie</option>
-                  <option value="global">🌍 Global</option>
+                <label style={labelStyle}>Marché</label>
+                <select value={form.marche} onChange={(e) => setForm({ ...form, marche: e.target.value })} style={fieldStyle}>
+                  {MARCHES.map(m => <option key={m.code} value={m.code}>{m.label}</option>)}
                 </select>
               </div>
             </div>
