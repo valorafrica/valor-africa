@@ -1,4 +1,5 @@
 "use client";
+import { reduireImage } from "../../lib/reduire-image";
 import { useRef, useState } from "react";
 import { supabase } from "../../lib/supabase";
 
@@ -31,7 +32,8 @@ export default function ZonePhoto({ value, onChange, dossier = "produits", haute
       const sub = file.type.split("/")[1] || "png";
       const ext = sub.replace("jpeg", "jpg").replace("svg+xml", "svg");
       const chemin = `${dossier}/${Date.now()}-${Math.floor(Math.random() * 10000)}.${ext}`;
-      const { error } = await supabase.storage.from("photos").upload(chemin, file, { upsert: false, contentType: file.type });
+      const leger = await reduireImage(file);
+      const { error } = await supabase.storage.from("photos").upload(chemin, leger, { upsert: false, contentType: leger.type, cacheControl: "31536000" });
       if (error) throw error;
       onChange(complet ? BASE + chemin : chemin);
     } catch (e: any) {
