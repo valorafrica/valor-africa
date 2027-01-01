@@ -107,7 +107,7 @@ export default function LandingProduit() {
   const toutRupture = liste.length > 0 && liste.every((c: any) => c.out);
   const paysBoutique = liste.find((c: any) => c.code === data.shop.country_code);
   const paysBoutiqueEnRupture = !!paysBoutique && paysBoutique.out;
-  const afficherListe = liste.length > 1 && !(paysBoutique && !paysBoutique.out);
+  const afficherListe = liste.length > 1;
   const peutCommander = !merci && liste.length > 0 && !toutRupture;
 
   const commander = async () => {
